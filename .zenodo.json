@@ -1,0 +1,62 @@
+{
+  "upload_type": "dataset",
+  "title": "Rain days that GSOD and GHCN-Daily record as zero: prevalence, validation against independent gauges, and the role of BUFR-encoded SYNOP reports (data, code and paper)",
+  "creators": [
+    {
+      "name": "Gómez Osorio, Marcos Elías",
+      "affiliation": "Investigador independiente",
+      "orcid": "0009-0004-7032-290X"
+    }
+  ],
+  "description": "<p>Data, code and LaTeX sources for the preprint &quot;Rain days that GSOD and GHCN-Daily record as zero: prevalence, validation against independent gauges, and the role of BUFR-encoded SYNOP reports&quot;. The deposit contains the analysis code (Python standard library), every result table and figure the paper cites, the intermediate scan files from which the tables, figures and mask are rebuilt in about one minute without downloading anything (the Ogimet comparison and the automation check need downloads), and a per-station-year mask (results/rain/mask/station_year_mask.csv, 37,407 rows) that flags GSOD station-years whose rain days are recorded as zero or missing. README.md gives the exact commands and data sources. Raw NOAA and national-service downloads are not redistributed. Values derived from ECA&amp;D series are for non-commercial research and education only, as the ECA&amp;D data policy requires; we acknowledge the data providers in the ECA&amp;D project (Klein Tank et al., 2002, https://doi.org/10.1002/joc.773).</p><p><strong>Abstract of the paper:</strong></p><p>The Global Surface Summary of the Day (GSOD) holds open daily precipitation records for about 7,000 stations a year, and GHCN-Daily takes from it the values of stations that have no other source. This study tests every GSOD station with 300 or more daily records in 2019, 2023 and 2024 against the station's own hourly reports, counting the days on which the station reports rain at two or more clock hours (or moderate or heavy rain) and GSOD has no wet value on that day or the next. The share of tested stations that lose 30 % or more of those rain days rose from 3.2 % (167 of 5,233; 95 % interval 2.7–3.7) in 2019 to 5.3 % in 2023 and 6.4 % (333 of 5,201; 5.8–7.1) in 2024, and outside the US from 2.4 % to 6.2 %, while a control of US stations with hourly automatic gauges stayed at 1.4–1.7 %. Stations whose precipitation record disappears altogether, as at most Swedish stations after 2019, are not counted. Where an independent gauge or national record exists within 10 km, it confirms the loss at 36 of 47 checked stations and contradicts it at one; at the 36, GSOD holds a median of 24 % of the gauge's annual total. GHCN-Daily shows the same loss at 70–81 % of the affected stations for which it has values: it keeps as valid zeros the GSOD zeros derived from a single 24-hour group, and its US airport values come from the same hourly reports. The raw hourly records point to three mechanisms. SYNOP records that NOAA's Integrated Surface Database (ISD) decodes from BUFR carry 6 usable precipitation amounts per 100 records, against 59 for alphanumeric reports, so stations lose their rain when their alphanumeric SYNOP stops arriving; a change dated between April and September 2022, seen across countries at once, left most BUFR-derived amounts without an accumulation period; and some stations transmit zero or contradictory amounts. From 2019 to 2024 the affected stations outside the US rose from 91 to 234, and those whose lost days are mainly BUFR-derived records without a usable amount from 6 to 113. A per-station-year mask of 37,407 rows is released so that users can exclude affected years.</p>",
+  "license": "cc-by-4.0",
+  "notes": "Code (src/, all .py files) is under the MIT licence (LICENSE-CODE); data, results, figures and text under CC BY 4.0 (LICENSE-DATA). ECA&D-derived values are for non-commercial research and education only.",
+  "keywords": [
+    "GSOD",
+    "GHCN-Daily",
+    "precipitation",
+    "false zeros",
+    "data quality",
+    "SYNOP",
+    "BUFR",
+    "TAC-to-BUFR migration",
+    "Integrated Surface Database",
+    "rain gauges",
+    "station data",
+    "quality control"
+  ],
+  "language": "eng",
+  "version": "v1.0",
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "10.7289/V5D21VHZ",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00516",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://www.ecad.eu",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/marcosgo-research/gsod-missing-rain-days",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
