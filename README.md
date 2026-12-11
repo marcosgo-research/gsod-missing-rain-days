@@ -1,12 +1,14 @@
 # Rain days that GSOD and GHCN-Daily record as zero: data, code and paper (v1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25078665.svg)](https://doi.org/10.5281/zenodo.25078665)
+
 [Paper (PDF)](paper/paper.pdf) · Submission and Zenodo notes: [`publication/`](publication/)
 
 **Autor:** Marcos Elías Gómez Osorio (investigador independiente, Barranquilla, Colombia; Ingeniería de Sistemas)
 
 Companion repository of the preprint *Rain days that GSOD and GHCN-Daily record as zero: prevalence, validation
 against independent gauges, and the role of BUFR-encoded SYNOP reports* (December 2026).
-Preprint DOI (EarthArXiv): `10.31223/XXXXXXX` · Zenodo deposit: `10.5281/zenodo.XXXXXXX` (both pending).
+Preprint DOI (EarthArXiv): `10.31223/XXXXXXX` · Zenodo: [`10.5281/zenodo.25078665`](https://doi.org/10.5281/zenodo.25078665). EarthArXiv DOI pending.
 
 It holds the paper (PDF and LaTeX sources), the analysis code, every result table and figure the paper
 cites, the per-station-year mask of affected GSOD records (37,407 rows), and the intermediate scan files
@@ -134,4 +136,4 @@ tectonic (or any TeX Live with natbib, tabularx, xurl, fancyhdr) for the paper. 
 
 Gómez Osorio, Marcos Elías (2026). *Rain days that GSOD and GHCN-Daily record as zero: prevalence,
 validation against independent gauges, and the role of BUFR-encoded SYNOP reports (data, code and paper)*
-(version v1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+(version v1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25078665
