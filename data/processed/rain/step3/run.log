@@ -1,0 +1,4 @@
+stations  250/765  118s  eta 4 min  errors 0
+stations  500/765  196s  eta 2 min  errors 0
+stations  750/765  289s  eta 0 min  errors 1
+stations  765/765  297s  eta 0 min  errors 1

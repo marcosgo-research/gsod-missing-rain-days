@@ -1,0 +1,988 @@
+{
+ "bufr_decoding_2016-01_to_2022-03": {
+  "months": 75,
+  "bufr_records": 362669,
+  "positive_amounts_period_unknown": 1,
+  "positive_amounts_6h_or_24h": 12591
+ },
+ "bufr_decoding_2022-05_to_2022-06": {
+  "months": 2,
+  "bufr_records": 2,
+  "positive_amounts_period_unknown": 0,
+  "positive_amounts_6h_or_24h": 0
+ },
+ "bufr_decoding_2022-09_to_2024-12": {
+  "months": 28,
+  "bufr_records": 194253,
+  "positive_amounts_period_unknown": 10306,
+  "positive_amounts_6h_or_24h": 1469
+ },
+ "onset_changes_first_listed": {
+  "alphanumeric SYNOP halved or gone": 8,
+  "no change in record classes or amount groups": 58,
+  "alphanumeric SYNOP keeps coming with fewer amount groups": 1,
+  "24-h zero groups contradicted by 6/12-h amounts appear": 1,
+  "BUFR-derived records appear beside the alphanumeric SYNOP": 8,
+  "METAR halved or gone": 1
+ },
+ "onset_changes_main_cause": {
+  "bufr_synop_no_amount": 3,
+  "no_synop_metar_only": 13,
+  "zero24_vs_subdaily_pos": 8,
+  "amount_only_in_bufr_records": 7,
+  "all_groups_zero": 32,
+  "tac_synop_no_amount": 4,
+  "amount_present_unused": 10
+ },
+ "onset_changes_n": 77,
+ "record_census_followed_stations": {
+  "tac": {
+   "records": 1202600,
+   "with_amount_group": 0.5062,
+   "with_usable_amount": 0.5891,
+   "with_present_weather": 0.3692,
+   "with_past_weather": 0.3248,
+   "with_cloud": 0.8187,
+   "with_snow_depth": 0.0166,
+   "with_extreme_temperature": 0.2434,
+   "amount_groups_by_period_state": {
+    "0_miss": 155,
+    "0_pos": 2951,
+    "0_trace": 71,
+    "0_zero": 2877,
+    "12_miss": 3055,
+    "12_pos": 18700,
+    "12_trace": 4933,
+    "12_zero": 45343,
+    "1_miss": 200,
+    "1_pos": 9656,
+    "1_trace": 4598,
+    "1_zero": 111850,
+    "24_miss": 22548,
+    "24_pos": 42749,
+    "24_trace": 10952,
+    "24_zero": 123954,
+    "3_miss": 80122,
+    "3_pos": 10698,
+    "3_trace": 1159,
+    "3_zero": 87615,
+    "6_miss": 23982,
+    "6_pos": 32239,
+    "6_trace": 14794,
+    "6_zero": 181105,
+    "99_miss": 71,
+    "99_pos": 1815,
+    "99_trace": 322,
+    "99_zero": 55
+   },
+   "source_flags": {
+    "4": 1202600
+   },
+   "qc_process": {
+    "V020": 1202600
+   }
+  },
+  "bufr": {
+   "records": 562131,
+   "with_amount_group": 0.3931,
+   "with_usable_amount": 0.0639,
+   "with_present_weather": 0.2755,
+   "with_past_weather": 0.6276,
+   "with_cloud": 0.7371,
+   "with_snow_depth": 0.0411,
+   "with_extreme_temperature": 0.1077,
+   "amount_groups_by_period_state": {
+    "0_miss": 17,
+    "0_pos": 21,
+    "12_miss": 10890,
+    "12_pos": 4579,
+    "1_miss": 26073,
+    "1_pos": 58,
+    "24_miss": 23047,
+    "24_pos": 7809,
+    "24_trace": 2,
+    "24_zero": 5047,
+    "3_miss": 32301,
+    "3_pos": 1437,
+    "6_miss": 32529,
+    "6_pos": 6375,
+    "99_miss": 96506,
+    "99_pos": 10567
+   },
+   "source_flags": {
+    "4": 562131
+   },
+   "qc_process": {
+    "V020": 562131
+   }
+  },
+  "metar": {
+   "records": 8155144,
+   "with_amount_group": 0.1536,
+   "with_usable_amount": 0.1641,
+   "with_present_weather": 0.193,
+   "with_past_weather": 0.0,
+   "with_cloud": 0.8857,
+   "with_snow_depth": 0.0,
+   "with_extreme_temperature": 0.0362,
+   "amount_groups_by_period_state": {
+    "0_miss": 2,
+    "0_pos": 131,
+    "0_zero": 2,
+    "12_pos": 16,
+    "12_zero": 1,
+    "1_bad": 2,
+    "1_miss": 132,
+    "1_pos": 153855,
+    "1_trace": 233400,
+    "1_zero": 840868,
+    "24_miss": 4296,
+    "24_pos": 11527,
+    "24_trace": 32,
+    "24_zero": 7,
+    "3_miss": 10,
+    "3_pos": 15726,
+    "3_trace": 27153,
+    "3_zero": 121,
+    "6_miss": 17,
+    "6_pos": 22499,
+    "6_trace": 33134,
+    "6_zero": 191
+   },
+   "source_flags": {
+    "4": 4369477,
+    "7": 3468609,
+    "6": 317040,
+    "2": 9,
+    "1": 9
+   },
+   "qc_process": {
+    "V020": 8042976,
+    "V030": 112168
+   }
+  }
+ },
+ "scan_station_years": {
+  "2019": 4086,
+  "2020": 1996,
+  "2021": 1980,
+  "2022": 1940,
+  "2023": 4548,
+  "2024": 4283
+ },
+ "cause_by_year": {
+  "2019_affected": {
+   "stations": 91,
+   "robust": 8723,
+   "lost": 4104,
+   "zero24_vs_subdaily_pos": 0.0514,
+   "amount_only_in_bufr_records": 0.0037,
+   "amount_present_unused": 0.1053,
+   "all_groups_zero": 0.3928,
+   "all_groups_zero_bufr": 0.0032,
+   "bufr_synop_no_amount": 0.0875,
+   "tac_synop_no_amount": 0.1664,
+   "no_synop_metar_only": 0.1898
+  },
+  "2019_clean_below_15pct": {
+   "stations": 3426,
+   "robust": 281821,
+   "lost": 13308,
+   "zero24_vs_subdaily_pos": 0.0158,
+   "amount_only_in_bufr_records": 0.0322,
+   "amount_present_unused": 0.3538,
+   "all_groups_zero": 0.4582,
+   "all_groups_zero_bufr": 0.0234,
+   "bufr_synop_no_amount": 0.0655,
+   "tac_synop_no_amount": 0.0409,
+   "no_synop_metar_only": 0.0103
+  },
+  "2020_affected": {
+   "stations": 52,
+   "robust": 5613,
+   "lost": 2634,
+   "zero24_vs_subdaily_pos": 0.0767,
+   "amount_only_in_bufr_records": 0.131,
+   "amount_present_unused": 0.0847,
+   "all_groups_zero": 0.3428,
+   "all_groups_zero_bufr": 0.0,
+   "bufr_synop_no_amount": 0.1492,
+   "tac_synop_no_amount": 0.1006,
+   "no_synop_metar_only": 0.115
+  },
+  "2020_clean_below_15pct": {
+   "stations": 1546,
+   "robust": 127250,
+   "lost": 5886,
+   "zero24_vs_subdaily_pos": 0.0187,
+   "amount_only_in_bufr_records": 0.0493,
+   "amount_present_unused": 0.3583,
+   "all_groups_zero": 0.4944,
+   "all_groups_zero_bufr": 0.0199,
+   "bufr_synop_no_amount": 0.0345,
+   "tac_synop_no_amount": 0.011,
+   "no_synop_metar_only": 0.0139
+  },
+  "2021_affected": {
+   "stations": 55,
+   "robust": 4919,
+   "lost": 2623,
+   "zero24_vs_subdaily_pos": 0.0717,
+   "amount_only_in_bufr_records": 0.0011,
+   "amount_present_unused": 0.0759,
+   "all_groups_zero": 0.504,
+   "all_groups_zero_bufr": 0.0072,
+   "bufr_synop_no_amount": 0.0999,
+   "tac_synop_no_amount": 0.0778,
+   "no_synop_metar_only": 0.1624
+  },
+  "2021_clean_below_15pct": {
+   "stations": 1521,
+   "robust": 117169,
+   "lost": 5726,
+   "zero24_vs_subdaily_pos": 0.0124,
+   "amount_only_in_bufr_records": 0.0566,
+   "amount_present_unused": 0.3633,
+   "all_groups_zero": 0.4817,
+   "all_groups_zero_bufr": 0.0244,
+   "bufr_synop_no_amount": 0.0468,
+   "tac_synop_no_amount": 0.0119,
+   "no_synop_metar_only": 0.003
+  },
+  "2022_affected": {
+   "stations": 85,
+   "robust": 8377,
+   "lost": 3927,
+   "zero24_vs_subdaily_pos": 0.0463,
+   "amount_only_in_bufr_records": 0.2546,
+   "amount_present_unused": 0.1556,
+   "all_groups_zero": 0.4777,
+   "all_groups_zero_bufr": 0.0,
+   "bufr_synop_no_amount": 0.0064,
+   "tac_synop_no_amount": 0.0522,
+   "no_synop_metar_only": 0.0071
+  },
+  "2022_clean_below_15pct": {
+   "stations": 1338,
+   "robust": 93275,
+   "lost": 4747,
+   "zero24_vs_subdaily_pos": 0.0179,
+   "amount_only_in_bufr_records": 0.0902,
+   "amount_present_unused": 0.3739,
+   "all_groups_zero": 0.4782,
+   "all_groups_zero_bufr": 0.0078,
+   "bufr_synop_no_amount": 0.0133,
+   "tac_synop_no_amount": 0.0076,
+   "no_synop_metar_only": 0.0112
+  },
+  "2023_affected": {
+   "stations": 195,
+   "robust": 17546,
+   "lost": 8648,
+   "zero24_vs_subdaily_pos": 0.0453,
+   "amount_only_in_bufr_records": 0.2005,
+   "amount_present_unused": 0.2278,
+   "all_groups_zero": 0.3019,
+   "all_groups_zero_bufr": 0.0024,
+   "bufr_synop_no_amount": 0.0389,
+   "tac_synop_no_amount": 0.0489,
+   "no_synop_metar_only": 0.1343
+  },
+  "2023_clean_below_15pct": {
+   "stations": 3131,
+   "robust": 246630,
+   "lost": 11400,
+   "zero24_vs_subdaily_pos": 0.0127,
+   "amount_only_in_bufr_records": 0.0439,
+   "amount_present_unused": 0.3941,
+   "all_groups_zero": 0.487,
+   "all_groups_zero_bufr": 0.0082,
+   "bufr_synop_no_amount": 0.0166,
+   "tac_synop_no_amount": 0.0275,
+   "no_synop_metar_only": 0.01
+  },
+  "2024_affected": {
+   "stations": 234,
+   "robust": 22440,
+   "lost": 10914,
+   "zero24_vs_subdaily_pos": 0.0279,
+   "amount_only_in_bufr_records": 0.2991,
+   "amount_present_unused": 0.1267,
+   "all_groups_zero": 0.2474,
+   "all_groups_zero_bufr": 0.0013,
+   "bufr_synop_no_amount": 0.0924,
+   "tac_synop_no_amount": 0.0648,
+   "no_synop_metar_only": 0.1406
+  },
+  "2024_clean_below_15pct": {
+   "stations": 3238,
+   "robust": 254167,
+   "lost": 13593,
+   "zero24_vs_subdaily_pos": 0.0135,
+   "amount_only_in_bufr_records": 0.0425,
+   "amount_present_unused": 0.3839,
+   "all_groups_zero": 0.4917,
+   "all_groups_zero_bufr": 0.016,
+   "bufr_synop_no_amount": 0.0157,
+   "tac_synop_no_amount": 0.0232,
+   "no_synop_metar_only": 0.0133
+  }
+ },
+ "dose_response": {
+  "2019 0-2 %": {
+   "stations": 2236,
+   "affected": 46,
+   "share": 0.0206
+  },
+  "2019 2-25 %": {
+   "stations": 694,
+   "affected": 30,
+   "share": 0.0432
+  },
+  "2019 25-50 %": {
+   "stations": 228,
+   "affected": 2,
+   "share": 0.0088
+  },
+  "2019 50-75 %": {
+   "stations": 72,
+   "affected": 1,
+   "share": 0.0139
+  },
+  "2019 75-95 %": {
+   "stations": 206,
+   "affected": 3,
+   "share": 0.0146
+  },
+  "2019 95-100 %": {
+   "stations": 326,
+   "affected": 5,
+   "share": 0.0153
+  },
+  "2019 no SYNOP records": {
+   "stations": 24,
+   "affected": 4,
+   "share": 0.1667
+  },
+  "2019 tac main-hour reports/day < 0.5": {
+   "stations": 546,
+   "affected": 12,
+   "share": 0.022
+  },
+  "2019 0.5-2": {
+   "stations": 206,
+   "affected": 19,
+   "share": 0.0922
+  },
+  "2019 2-3.5": {
+   "stations": 488,
+   "affected": 28,
+   "share": 0.0574
+  },
+  "2019 >= 3.5": {
+   "stations": 2546,
+   "affected": 32,
+   "share": 0.0126
+  },
+  "2020 0-2 %": {
+   "stations": 865,
+   "affected": 27,
+   "share": 0.0312
+  },
+  "2020 2-25 %": {
+   "stations": 498,
+   "affected": 15,
+   "share": 0.0301
+  },
+  "2020 25-50 %": {
+   "stations": 85,
+   "affected": 5,
+   "share": 0.0588
+  },
+  "2020 50-75 %": {
+   "stations": 32,
+   "affected": 4,
+   "share": 0.125
+  },
+  "2020 75-95 %": {
+   "stations": 61,
+   "affected": 1,
+   "share": 0.0164
+  },
+  "2020 95-100 %": {
+   "stations": 169,
+   "affected": 0,
+   "share": 0.0
+  },
+  "2020 tac main-hour reports/day < 0.5": {
+   "stations": 226,
+   "affected": 1,
+   "share": 0.0044
+  },
+  "2020 0.5-2": {
+   "stations": 97,
+   "affected": 11,
+   "share": 0.1134
+  },
+  "2020 2-3.5": {
+   "stations": 222,
+   "affected": 17,
+   "share": 0.0766
+  },
+  "2020 >= 3.5": {
+   "stations": 1165,
+   "affected": 23,
+   "share": 0.0197
+  },
+  "2021 0-2 %": {
+   "stations": 783,
+   "affected": 24,
+   "share": 0.0307
+  },
+  "2021 2-25 %": {
+   "stations": 391,
+   "affected": 20,
+   "share": 0.0512
+  },
+  "2021 25-50 %": {
+   "stations": 240,
+   "affected": 4,
+   "share": 0.0167
+  },
+  "2021 50-75 %": {
+   "stations": 61,
+   "affected": 3,
+   "share": 0.0492
+  },
+  "2021 75-95 %": {
+   "stations": 23,
+   "affected": 2,
+   "share": 0.087
+  },
+  "2021 95-100 %": {
+   "stations": 207,
+   "affected": 2,
+   "share": 0.0097
+  },
+  "2021 tac main-hour reports/day < 0.5": {
+   "stations": 255,
+   "affected": 5,
+   "share": 0.0196
+  },
+  "2021 0.5-2": {
+   "stations": 103,
+   "affected": 12,
+   "share": 0.1165
+  },
+  "2021 2-3.5": {
+   "stations": 352,
+   "affected": 12,
+   "share": 0.0341
+  },
+  "2021 >= 3.5": {
+   "stations": 995,
+   "affected": 26,
+   "share": 0.0261
+  },
+  "2022 0-2 %": {
+   "stations": 643,
+   "affected": 28,
+   "share": 0.0435
+  },
+  "2022 2-25 %": {
+   "stations": 723,
+   "affected": 25,
+   "share": 0.0346
+  },
+  "2022 25-50 %": {
+   "stations": 188,
+   "affected": 12,
+   "share": 0.0638
+  },
+  "2022 50-75 %": {
+   "stations": 60,
+   "affected": 20,
+   "share": 0.3333
+  },
+  "2022 tac main-hour reports/day < 0.5": {
+   "stations": 1,
+   "affected": 0,
+   "share": 0.0
+  },
+  "2022 0.5-2": {
+   "stations": 120,
+   "affected": 26,
+   "share": 0.2167
+  },
+  "2022 2-3.5": {
+   "stations": 590,
+   "affected": 27,
+   "share": 0.0458
+  },
+  "2022 >= 3.5": {
+   "stations": 903,
+   "affected": 32,
+   "share": 0.0354
+  },
+  "2023 0-2 %": {
+   "stations": 2302,
+   "affected": 88,
+   "share": 0.0382
+  },
+  "2023 2-25 %": {
+   "stations": 736,
+   "affected": 30,
+   "share": 0.0408
+  },
+  "2023 25-50 %": {
+   "stations": 197,
+   "affected": 26,
+   "share": 0.132
+  },
+  "2023 50-75 %": {
+   "stations": 162,
+   "affected": 28,
+   "share": 0.1728
+  },
+  "2023 75-95 %": {
+   "stations": 74,
+   "affected": 15,
+   "share": 0.2027
+  },
+  "2023 95-100 %": {
+   "stations": 100,
+   "affected": 3,
+   "share": 0.03
+  },
+  "2023 no SYNOP records": {
+   "stations": 38,
+   "affected": 5,
+   "share": 0.1316
+  },
+  "2023 tac main-hour reports/day < 0.5": {
+   "stations": 194,
+   "affected": 21,
+   "share": 0.1082
+  },
+  "2023 0.5-2": {
+   "stations": 288,
+   "affected": 60,
+   "share": 0.2083
+  },
+  "2023 2-3.5": {
+   "stations": 613,
+   "affected": 59,
+   "share": 0.0962
+  },
+  "2023 >= 3.5": {
+   "stations": 2514,
+   "affected": 55,
+   "share": 0.0219
+  },
+  "2024 0-2 %": {
+   "stations": 2113,
+   "affected": 49,
+   "share": 0.0232
+  },
+  "2024 2-25 %": {
+   "stations": 732,
+   "affected": 29,
+   "share": 0.0396
+  },
+  "2024 25-50 %": {
+   "stations": 499,
+   "affected": 63,
+   "share": 0.1263
+  },
+  "2024 50-75 %": {
+   "stations": 212,
+   "affected": 60,
+   "share": 0.283
+  },
+  "2024 75-95 %": {
+   "stations": 73,
+   "affected": 23,
+   "share": 0.3151
+  },
+  "2024 95-100 %": {
+   "stations": 134,
+   "affected": 5,
+   "share": 0.0373
+  },
+  "2024 no SYNOP records": {
+   "stations": 28,
+   "affected": 5,
+   "share": 0.1786
+  },
+  "2024 tac main-hour reports/day < 0.5": {
+   "stations": 220,
+   "affected": 16,
+   "share": 0.0727
+  },
+  "2024 0.5-2": {
+   "stations": 314,
+   "affected": 97,
+   "share": 0.3089
+  },
+  "2024 2-3.5": {
+   "stations": 1082,
+   "affected": 85,
+   "share": 0.0786
+  },
+  "2024 >= 3.5": {
+   "stations": 2175,
+   "affected": 36,
+   "share": 0.0166
+  }
+ },
+ "became_affected_clean_in_2019": {
+  "2023": {
+   "alphanumeric SYNOP halved or gone": {
+    "stations": 124,
+    "affected": 17,
+    "record_lost": 64,
+    "between_15_and_30": 5,
+    "clean": 38,
+    "share_affected_or_record_lost": 0.6532
+   },
+   "alphanumeric SYNOP kept, BUFR-derived records added": {
+    "stations": 261,
+    "affected": 18,
+    "record_lost": 9,
+    "between_15_and_30": 36,
+    "clean": 198,
+    "share_affected_or_record_lost": 0.1034
+   },
+   "no alphanumeric SYNOP in 2019": {
+    "stations": 265,
+    "affected": 8,
+    "record_lost": 48,
+    "between_15_and_30": 16,
+    "clean": 193,
+    "share_affected_or_record_lost": 0.2113
+   },
+   "no change in SYNOP records": {
+    "stations": 2209,
+    "affected": 32,
+    "record_lost": 49,
+    "between_15_and_30": 84,
+    "clean": 2044,
+    "share_affected_or_record_lost": 0.0367
+   }
+  },
+  "2024": {
+   "alphanumeric SYNOP halved or gone": {
+    "stations": 169,
+    "affected": 33,
+    "record_lost": 55,
+    "between_15_and_30": 8,
+    "clean": 73,
+    "share_affected_or_record_lost": 0.5207
+   },
+   "alphanumeric SYNOP kept, BUFR-derived records added": {
+    "stations": 400,
+    "affected": 50,
+    "record_lost": 9,
+    "between_15_and_30": 34,
+    "clean": 307,
+    "share_affected_or_record_lost": 0.1475
+   },
+   "no alphanumeric SYNOP in 2019": {
+    "stations": 274,
+    "affected": 14,
+    "record_lost": 46,
+    "between_15_and_30": 14,
+    "clean": 200,
+    "share_affected_or_record_lost": 0.219
+   },
+   "no change in SYNOP records": {
+    "stations": 2117,
+    "affected": 33,
+    "record_lost": 50,
+    "between_15_and_30": 123,
+    "clean": 1911,
+    "share_affected_or_record_lost": 0.0392
+   }
+  }
+ },
+ "finland_2024_by_month": {
+  "1": {
+   "stations": 38,
+   "tac": 27240,
+   "bufr": 478,
+   "tac_aavalid": 27975,
+   "bufr_aavalid": 32,
+   "bufr_aa99_pos": 3,
+   "days_z24_psub": 8,
+   "robust": 191,
+   "lost": 30,
+   "gsod_wet": 472
+  },
+  "2": {
+   "stations": 38,
+   "tac": 24614,
+   "bufr": 1240,
+   "tac_aavalid": 25304,
+   "bufr_aavalid": 92,
+   "bufr_aa99_pos": 73,
+   "days_z24_psub": 8,
+   "robust": 344,
+   "lost": 48,
+   "gsod_wet": 491
+  },
+  "3": {
+   "stations": 38,
+   "tac": 20693,
+   "bufr": 2859,
+   "tac_aavalid": 21467,
+   "bufr_aavalid": 74,
+   "bufr_aa99_pos": 47,
+   "days_z24_psub": 4,
+   "robust": 320,
+   "lost": 69,
+   "gsod_wet": 321
+  },
+  "4": {
+   "stations": 38,
+   "tac": 25121,
+   "bufr": 453,
+   "tac_aavalid": 26080,
+   "bufr_aavalid": 37,
+   "bufr_aa99_pos": 10,
+   "days_z24_psub": 10,
+   "robust": 511,
+   "lost": 79,
+   "gsod_wet": 521
+  },
+  "5": {
+   "stations": 38,
+   "tac": 26309,
+   "bufr": 526,
+   "tac_aavalid": 27278,
+   "bufr_aavalid": 30,
+   "bufr_aa99_pos": 0,
+   "days_z24_psub": 4,
+   "robust": 246,
+   "lost": 69,
+   "gsod_wet": 188
+  },
+  "6": {
+   "stations": 38,
+   "tac": 26486,
+   "bufr": 517,
+   "tac_aavalid": 28364,
+   "bufr_aavalid": 31,
+   "bufr_aa99_pos": 3,
+   "days_z24_psub": 9,
+   "robust": 523,
+   "lost": 42,
+   "gsod_wet": 503
+  },
+  "7": {
+   "stations": 38,
+   "tac": 26369,
+   "bufr": 982,
+   "tac_aavalid": 28326,
+   "bufr_aavalid": 30,
+   "bufr_aa99_pos": 5,
+   "days_z24_psub": 14,
+   "robust": 573,
+   "lost": 25,
+   "gsod_wet": 574
+  },
+  "8": {
+   "stations": 38,
+   "tac": 26210,
+   "bufr": 561,
+   "tac_aavalid": 28127,
+   "bufr_aavalid": 24,
+   "bufr_aa99_pos": 0,
+   "days_z24_psub": 11,
+   "robust": 449,
+   "lost": 27,
+   "gsod_wet": 449
+  },
+  "9": {
+   "stations": 38,
+   "tac": 4558,
+   "bufr": 22370,
+   "tac_aavalid": 4694,
+   "bufr_aavalid": 486,
+   "bufr_aa99_pos": 461,
+   "days_z24_psub": 8,
+   "robust": 449,
+   "lost": 375,
+   "gsod_wet": 82
+  },
+  "10": {
+   "stations": 38,
+   "tac": 1148,
+   "bufr": 26831,
+   "tac_aavalid": 1063,
+   "bufr_aavalid": 506,
+   "bufr_aa99_pos": 480,
+   "days_z24_psub": 9,
+   "robust": 515,
+   "lost": 499,
+   "gsod_wet": 14
+  },
+  "11": {
+   "stations": 38,
+   "tac": 743,
+   "bufr": 25504,
+   "tac_aavalid": 720,
+   "bufr_aavalid": 947,
+   "bufr_aa99_pos": 921,
+   "days_z24_psub": 6,
+   "robust": 465,
+   "lost": 421,
+   "gsod_wet": 42
+  },
+  "12": {
+   "stations": 38,
+   "tac": 24081,
+   "bufr": 2483,
+   "tac_aavalid": 24994,
+   "bufr_aavalid": 113,
+   "bufr_aa99_pos": 109,
+   "days_z24_psub": 8,
+   "robust": 424,
+   "lost": 108,
+   "gsod_wet": 508
+  }
+ },
+ "main_cause_of_affected_non_us": {
+  "2019": {
+   "affected": 91,
+   "bufr_records_without_usable_amount": 6,
+   "no_synop_or_synop_without_amounts": 34,
+   "zeros_in_alphanumeric_reports": 38,
+   "zero24_contradicted": 5,
+   "amounts_present_unused": 8
+  },
+  "2020": {
+   "affected": 52,
+   "bufr_records_without_usable_amount": 10,
+   "no_synop_or_synop_without_amounts": 13,
+   "zeros_in_alphanumeric_reports": 22,
+   "zero24_contradicted": 7,
+   "amounts_present_unused": 0
+  },
+  "2021": {
+   "affected": 55,
+   "bufr_records_without_usable_amount": 2,
+   "no_synop_or_synop_without_amounts": 15,
+   "zeros_in_alphanumeric_reports": 31,
+   "zero24_contradicted": 6,
+   "amounts_present_unused": 1
+  },
+  "2022": {
+   "affected": 85,
+   "bufr_records_without_usable_amount": 33,
+   "no_synop_or_synop_without_amounts": 5,
+   "zeros_in_alphanumeric_reports": 35,
+   "zero24_contradicted": 5,
+   "amounts_present_unused": 7
+  },
+  "2023": {
+   "affected": 195,
+   "bufr_records_without_usable_amount": 40,
+   "no_synop_or_synop_without_amounts": 31,
+   "zeros_in_alphanumeric_reports": 66,
+   "zero24_contradicted": 12,
+   "amounts_present_unused": 46
+  },
+  "2024": {
+   "affected": 234,
+   "bufr_records_without_usable_amount": 113,
+   "no_synop_or_synop_without_amounts": 37,
+   "zeros_in_alphanumeric_reports": 57,
+   "zero24_contradicted": 9,
+   "amounts_present_unused": 18
+  }
+ },
+ "onsets": {
+  "stations_with_dated_onset": 284,
+  "distinct_months": 60,
+  "max_stations_in_one_month": 37,
+  "in_country_month_clusters_of_3_or_more": 146,
+  "largest_clusters": [
+   [
+    "2024-09",
+    "FI",
+    34
+   ],
+   [
+    "2022-10",
+    "AU",
+    16
+   ],
+   [
+    "2022-09",
+    "AU",
+    10
+   ],
+   [
+    "2020-09",
+    "NO",
+    9
+   ],
+   [
+    "2024-01",
+    "FR",
+    9
+   ],
+   [
+    "2020-10",
+    "CO",
+    7
+   ],
+   [
+    "2023-10",
+    "CA",
+    6
+   ],
+   [
+    "2022-09",
+    "BR",
+    6
+   ],
+   [
+    "2023-09",
+    "SW",
+    5
+   ],
+   [
+    "2022-11",
+    "AU",
+    5
+   ],
+   [
+    "2023-11",
+    "CA",
+    5
+   ],
+   [
+    "2024-03",
+    "AR",
+    5
+   ],
+   [
+    "2022-08",
+    "CA",
+    4
+   ],
+   [
+    "2024-07",
+    "BR",
+    4
+   ],
+   [
+    "2024-05",
+    "HU",
+    3
+   ]
+  ],
+  "tac_halved_or_gone_at_onset": 157
+ }
+}

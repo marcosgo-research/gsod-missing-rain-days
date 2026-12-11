@@ -1,0 +1,4 @@
+# Analysis code (src/rain/) uses only the Python standard library (tested with Python 3.13.3).
+# Figures only:
+matplotlib==3.11.0
+# Paper: tectonic, or TeX Live with natbib, booktabs, tabularx, caption, xurl, lmodern, fancyhdr.

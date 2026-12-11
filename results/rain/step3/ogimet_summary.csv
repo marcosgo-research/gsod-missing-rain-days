@@ -1,0 +1,17 @@
+station,name,role,year,month,days,ogimet_reports,isd_tac_records,isd_bufr_records,ogimet_mm,gsod_mm,ogimet_days_ge1mm,of_those_isd_has_positive_amount,of_those_gsod_wet,ogimet_days_with_rain_weather,of_those_ogimet_amount_zero
+01241099999,"Orland, Norway",before,2019,10,31,744,681,51,107.1,86.4,22,22,22,20,0
+01241099999,"Orland, Norway",after,2021,10,31,744,0,66,265.8,37.8,26,6,6,27,0
+02520099999,"Satenas, Sweden",before,2022,10,31,427,321,105,33.2,27.2,9,9,9,15,1
+02520099999,"Satenas, Sweden",after,2023,10,31,742,0,3,40.4,0.0,12,2,0,21,3
+87860099999,"Comodoro Rivadavia, Argentina",before,2023,8,31,744,664,69,26.2,29.2,5,5,5,12,7
+87860099999,"Comodoro Rivadavia, Argentina",after,2024,8,31,744,41,689,54.5,0.0,6,6,0,12,2
+85934099999,"Punta Arenas, Chile",before,2021,5,31,497,246,1,8.4,7.9,2,2,2,8,2
+85934099999,"Punta Arenas, Chile",after,2023,5,31,744,243,224,27.8,4.6,9,9,4,15,5
+80210099999,"Pereira Matecana, Colombia",before,2019,3,31,147,142,0,36.1,87.9,6,6,5,8,2
+80210099999,"Pereira Matecana, Colombia",after,2023,3,31,185,140,41,0.0,60.7,0,0,0,22,22
+02942099999,"Kankaanpaa Niinisalo, Finland",before,2018,7,31,401,242,109,54.5,54.4,5,5,5,10,2
+02942099999,"Kankaanpaa Niinisalo, Finland",after,2024,7,31,249,236,234,0.0,9.7,0,0,0,14,14
+26406099999,"Liepaja, Latvia",no record,2022,8,31,729,668,0,111.5,0.0,12,12,0,11,1
+26406099999,"Liepaja, Latvia",record,2023,8,31,728,193,0,229.6,138.7,21,21,20,16,0
+02974099999,"Helsinki-Vantaa, Finland",before,2024,7,31,741,709,23,51.4,48.5,12,12,11,17,3
+02974099999,"Helsinki-Vantaa, Finland",after,2024,10,31,744,3,741,58.6,0.0,7,7,0,13,2

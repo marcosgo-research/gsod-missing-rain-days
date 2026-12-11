@@ -1,0 +1,13 @@
+year,group,stations,robust_rain_days,lost_days,share_lost_days_zero24_vs_subdaily_pos,share_lost_days_amount_only_in_bufr_records,share_lost_days_amount_present_unused,share_lost_days_all_groups_zero,share_lost_days_all_groups_zero_bufr,share_lost_days_bufr_synop_no_amount,share_lost_days_tac_synop_no_amount,share_lost_days_no_synop_metar_only,stations_main_zero24_vs_subdaily_pos,stations_main_amount_only_in_bufr_records,stations_main_amount_present_unused,stations_main_all_groups_zero,stations_main_all_groups_zero_bufr,stations_main_bufr_synop_no_amount,stations_main_tac_synop_no_amount,stations_main_no_synop_metar_only
+2019,affected,91,8723,4104,0.0514,0.0037,0.1053,0.3928,0.0032,0.0875,0.1664,0.1898,5,0,8,38,0,6,13,21
+2019,clean_below_15pct,3426,281821,13308,0.0158,0.0322,0.3538,0.4582,0.0234,0.0655,0.0409,0.0103,43,78,1032,996,62,147,61,11
+2020,affected,52,5613,2634,0.0767,0.131,0.0847,0.3428,0.0,0.1492,0.1006,0.115,7,5,0,22,0,5,7,6
+2020,clean_below_15pct,1546,127250,5886,0.0187,0.0493,0.3583,0.4944,0.0199,0.0345,0.011,0.0139,23,56,453,501,29,30,5,9
+2021,affected,55,4919,2623,0.0717,0.0011,0.0759,0.504,0.0072,0.0999,0.0778,0.1624,6,0,1,31,0,2,5,10
+2021,clean_below_15pct,1521,117169,5726,0.0124,0.0566,0.3633,0.4817,0.0244,0.0468,0.0119,0.003,14,51,467,480,29,33,10,1
+2022,affected,85,8377,3927,0.0463,0.2546,0.1556,0.4777,0.0,0.0064,0.0522,0.0071,5,33,7,35,0,0,5,0
+2022,clean_below_15pct,1338,93275,4747,0.0179,0.0902,0.3739,0.4782,0.0078,0.0133,0.0076,0.0112,20,75,395,431,1,5,5,3
+2023,affected,195,17546,8648,0.0453,0.2005,0.2278,0.3019,0.0024,0.0389,0.0489,0.1343,12,35,46,66,0,5,10,21
+2023,clean_below_15pct,3131,246630,11400,0.0127,0.0439,0.3941,0.487,0.0082,0.0166,0.0275,0.01,46,119,968,882,19,16,43,9
+2024,affected,234,22440,10914,0.0279,0.2991,0.1267,0.2474,0.0013,0.0924,0.0648,0.1406,9,102,18,57,0,11,11,26
+2024,clean_below_15pct,3238,254167,13593,0.0135,0.0425,0.3839,0.4917,0.016,0.0157,0.0232,0.0133,49,133,1109,925,38,26,40,12

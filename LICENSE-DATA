@@ -1,0 +1,12 @@
+Copyright (c) 2026 Marcos Elías Gómez Osorio
+
+The data, results, mask, figures and text in this deposit (everything except source code) are licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The underlying observations come from NOAA NCEI (GSOD, GHCN-Daily, ISD), ECA&D, ECCC, DMC Chile,
+SMN/CONAGUA, IDEAM and Ogimet and remain under their providers' terms. This deposit contains counts,
+flags, annual totals and per-day comparisons derived from them (including per-day GSOD, GHCN-Daily and
+Ogimet amounts for the stations studied), not the raw downloads. ECA&D data are provided for
+non-commercial research and education only (ECA&D data policy); the values in this deposit derived from
+ECA&D series remain under that condition.

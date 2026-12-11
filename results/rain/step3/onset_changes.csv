@@ -1,0 +1,78 @@
+station,name,cc,onset_year,share_lost_before,share_lost_onset,tac_before,tac_onset,bufr_before,bufr_onset,metar_before,metar_onset,tac_amounts_before,tac_amounts_onset,bufr_amounts_before,bufr_amounts_onset,days_zero24_contradicted_before,days_zero24_contradicted_onset,main_cause_onset_year,what_changed
+01241099999,"ORLAND, NO",NO,2021,0.239,0.6634,5113,1,1023,831,15593,17080,1052,0,64,88,0,0,bufr_synop_no_amount,alphanumeric SYNOP halved or gone
+02520099999,"SATENAS, SW",SW,2023,0.1446,0.4588,7515,1400,806,3156,17325,17228,9085,1692,133,470,2,0,no_synop_metar_only,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+02942099999,"KANKAANPAA NIINISALO PUOLVOIM, FI",FI,2020,0.1544,0.4125,2878,2905,2883,2887,0,0,548,981,67,283,33,109,zero24_vs_subdaily_pos,no change in record classes or amount groups
+03005099999,"LERWICK, UK",UK,2023,0.0244,0.5288,8090,3365,530,25125,0,0,8241,4218,38,2001,0,0,amount_only_in_bufr_records,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+08181099999,"BARCELONA, SP",SP,2023,0.1646,0.3478,3654,866,4910,7725,17457,17346,1981,476,171,174,0,0,bufr_synop_no_amount,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+08495099999,"GIBRALTAR, GI",GI,2023,0.2553,0.3059,7328,8545,1281,1,15400,16030,7490,10896,55,0,0,0,all_groups_zero,no change in record classes or amount groups
+13183099999,"VRSAC, RI",RI,2022,0.2778,0.6516,2609,2552,157,128,16994,17380,944,522,1,1,1,0,all_groups_zero,no change in record classes or amount groups
+16684099999,"SKIROS, GR",GR,2023,0.2787,0.3511,1400,1007,1478,1868,5801,5839,729,506,262,336,10,5,all_groups_zero,no change in record classes or amount groups
+16723099999,"SAMOS, GR",GR,2021,0.1064,0.4098,2781,2868,11,6,9238,7374,1749,1768,2,2,3,5,all_groups_zero,no change in record classes or amount groups
+16765099999,"KARPATHOS AIRPORT, GR",GR,2021,0.0625,0.6081,2779,2531,2,1,0,0,1400,1548,0,0,9,7,all_groups_zero,no change in record classes or amount groups
+17601099999,"AKROTIRI, CY",CY,2023,0.1333,0.3115,8043,8275,35,56,15982,16759,2902,10741,6,10,0,0,all_groups_zero,no change in record classes or amount groups
+26406099999,"LIEPAJA INTERNATIONAL, LG",LG,2018,0.0314,0.4043,2901,2593,0,0,17474,17353,371,185,0,0,0,0,tac_synop_no_amount,alphanumeric SYNOP keeps coming with fewer amount groups
+34398099999,"ZHALPAKTAL, KZ",KZ,2019,1.0,1.0,2754,2758,0,0,0,0,147,156,0,0,0,0,amount_present_unused,no change in record classes or amount groups
+43555099999,"MALE INTERNATIONAL, MV",MV,2023,0.0909,0.3274,2335,1828,286,91,8271,8291,1452,1138,78,16,26,23,no_synop_metar_only,no change in record classes or amount groups
+43599099999,"GAN ISLAND, MV",MV,2023,0.1455,0.3816,1092,21,1509,1886,2628,8142,676,11,228,322,18,0,no_synop_metar_only,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+47931042204,"KADENA AB, JA",JA,2023,0.1759,0.3892,0,0,0,0,16554,12685,0,0,0,0,2,0,amount_present_unused,no change in record classes or amount groups
+58968099999,"TAIBEI, CH",CH,2023,0.1795,0.525,2145,2191,446,539,0,0,1681,1919,45,27,41,53,amount_only_in_bufr_records,no change in record classes or amount groups
+59792099999,"DONGSHA DAO, CH",CH,2022,0.0357,0.6296,45,1182,1916,0,0,0,78,2003,214,0,4,70,zero24_vs_subdaily_pos,24-h zero groups contradicted by 6/12-h amounts appear
+59997099999,"NANSHA DAO, CH",CH,2020,0.0286,0.7917,2017,1398,123,271,0,0,522,2424,11,7,12,79,zero24_vs_subdaily_pos,BUFR-derived records appear beside the alphanumeric SYNOP; 24-h zero groups contradicted by 6/12-h amounts appear
+60040099999,"LANZAROTE, SP",SP,2022,0.25,0.5238,257,3599,8342,5029,17265,17405,109,1816,132,138,0,0,amount_only_in_bufr_records,no change in record classes or amount groups
+61902099999,"ASCENSION AUX AF, SH",SH,2017,0.2752,0.427,1185,1299,1650,1147,5381,3687,38,5,220,163,0,0,tac_synop_no_amount,no change in record classes or amount groups
+63820099999,"MOMBASA MOI INTERNATIONAL, KE",KE,2022,0.1091,0.3333,95,1190,2476,1469,12629,12368,6,208,164,75,0,0,amount_only_in_bufr_records,no change in record classes or amount groups
+68240099999,"SIR SERETSE KHAMA INTERNATIONAL, BC",BC,2022,0.2979,0.4872,1161,1027,0,0,8156,8056,178,190,0,0,0,0,tac_synop_no_amount,no change in record classes or amount groups
+70316525617,"SAND POINT AIRPORT, AK US",US,2018,0.2215,0.7863,0,0,0,0,18586,12624,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+70387025338,"WRANGELL AIRPORT, AK US",US,2023,0.0744,0.4978,0,0,0,0,10047,8142,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+70388800111,"SHAKTOOLIK AIRPORT, AK US",US,2023,0.2451,0.6609,0,0,0,0,11217,12211,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+71078099999,"LYNN LAKE, CA",CA,2022,0.2626,0.4516,2505,2853,5,19,15335,16716,2286,2911,1,0,14,14,all_groups_zero,no change in record classes or amount groups
+71090099999,"CLYDE RIVER, CA",CA,2023,0.2889,0.8936,2865,2818,57,79,18780,17862,3196,2283,18,2,18,9,amount_present_unused,no change in record classes or amount groups
+71293099999,"HALL BEACH, CA",CA,2022,0.2667,0.4231,2850,2861,1,24,0,0,1657,2142,0,1,7,16,amount_present_unused,no change in record classes or amount groups
+71842099999,"SIOUX LOOKOUT AIRPORT, CA",CA,2022,0.1967,0.3279,2783,2842,90,121,10023,10408,2656,2673,10,4,0,0,all_groups_zero,no change in record classes or amount groups
+71896099999,"PRINCE GEORGE, CA",CA,2023,0.1586,0.4964,2858,2883,29,6,17882,16318,3620,3098,3,0,2,1,amount_present_unused,no change in record classes or amount groups
+71935099999,"HAY RIVER A, CA",CA,2022,0.1884,0.4118,2591,2507,278,539,10028,9326,2566,2401,50,13,0,0,all_groups_zero,no change in record classes or amount groups
+72011053983,"LLANO MUNICIPAL AIRPORT, TX US",US,2022,0.1579,0.9014,0,0,0,0,25876,25624,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+72031853965,"GRAHAM MUNICIPAL AIRPORT, TX US",US,2021,0.0794,0.3077,0,0,0,0,25144,7010,0,0,0,0,0,0,all_groups_zero,METAR halved or gone
+72215653873,"CARTERSVILLE AIRPORT, GA US",US,2023,0.0763,0.5669,0,0,0,0,26011,26017,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+72220212985,"GARNER FIELD AIRPORT, TX US",US,2020,0.2949,0.4125,0,0,0,0,24763,25700,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+72222503855,"PENSACOLA FOREST SHERMAN NAS, FL US",US,2023,0.1197,0.4941,0,0,0,0,8733,10085,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72228503896,"GADSDEN MUNICIPAL AIRPORT, AL US",US,2023,0.1698,0.8304,0,0,0,0,11491,10599,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72248953911,"TERRELL MUNICIPAL AIRPORT, TX US",US,2023,0.2737,0.381,0,0,0,0,10797,10919,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72250812957,"PORT ISABEL CAMERON CO AIRPORT, TX US",US,2021,0.1475,0.37,0,0,0,0,11668,12391,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72251712932,"ALICE INTERNATIONAL AIRPORT, TX US",US,2022,0.2464,0.34,0,0,0,0,13405,12409,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72252412972,"ROCKPORT ARANSAS CO AIRPORT, TX US",US,2023,0.25,0.3538,0,0,0,0,12705,12669,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72261522001,"DEL RIO LAUGHLIN AFB, TX US",US,2021,0.2,0.325,0,0,0,0,12324,11898,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72391093111,"POINT MUGU NF, CA US",US,2020,0.1852,0.4211,0,0,0,0,11176,10879,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72551214989,"YORK, NE US",US,2023,0.2353,0.3505,0,0,0,0,26201,25966,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+72577624166,"JACKSON HOLE AIRPORT, WY US",US,2022,0.1625,0.4375,0,0,0,0,11736,11311,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72658794927,"WORTHINGTON 2 NNE, MN US",US,2020,0.1712,0.3103,0,0,0,0,12132,11317,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72659604978,"DODGE CENTER AIRPORT, MN US",US,2023,0.2152,0.5714,0,0,0,0,24365,26127,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+72681524106,"MOUNTAIN HOME AFB, ID US",US,2021,0.29,0.4271,0,0,0,0,11577,11459,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+72756604902,"AUSTIN MUNICIPAL AIRPORT, MN US",US,2018,0.225,0.632,0,0,0,0,24502,27331,0,0,0,0,0,0,amount_present_unused,no change in record classes or amount groups
+74718503144,"IMPERIAL CO AIRPORT, CA US",US,2017,0.2941,0.4615,0,0,0,0,9049,9007,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+74788012810,"MACDILL AFB, FL US",US,2022,0.2892,0.3676,0,0,0,0,14981,13831,0,0,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+74923000393,"TELLER AIRPORT, AK US",US,2023,0.1522,0.9524,0,0,0,0,11703,12639,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups
+76382099999,"TORREON INTERNATIONAL, MX",MX,2023,0.1111,0.3871,1888,4066,2,2,5948,6054,625,682,0,1,1,8,zero24_vs_subdaily_pos,no change in record classes or amount groups
+76539099999,"PONCIANO ARRIAGA INTERNATIONAL, MX",MX,2023,0.2051,0.4722,1731,3865,3,1,9016,8866,515,601,0,0,11,14,amount_present_unused,no change in record classes or amount groups
+76625099999,"QUERETARO INTERCONTINENTAL, MX",MX,2022,0.1509,0.3333,1910,1721,15,2,8141,8547,683,560,0,0,13,11,zero24_vs_subdaily_pos,no change in record classes or amount groups
+76648099999,"COZUMEL INTERNATIONAL, MX",MX,2023,0.1622,0.9474,2359,755,0,0,7139,6626,4101,1305,0,0,53,6,no_synop_metar_only,alphanumeric SYNOP halved or gone
+76658099999,"COLIMA, MX",MX,2021,0.2609,0.3836,1779,1605,34,12,4936,4799,566,427,6,2,3,2,tac_synop_no_amount,no change in record classes or amount groups
+76843099999,"TUXTLA GUTIERREZ CHIS., MX",MX,2023,0.1235,0.5172,1897,3073,3,3,6801,6820,811,568,0,0,17,13,amount_present_unused,no change in record classes or amount groups
+80028099999,"ERNESTO CORTISSOZ, CO",CO,2020,0.1695,1.0,2715,1994,0,0,9011,8840,3722,2703,0,0,0,0,all_groups_zero,no change in record classes or amount groups
+80110099999,"OLAYA HERRERA, CO",CO,2023,0.2903,0.5488,1155,837,203,535,4694,4685,1349,842,72,139,0,0,amount_only_in_bufr_records,BUFR-derived records appear beside the alphanumeric SYNOP
+80139099999,"PUERTO CARRENO, CO",CO,2023,0.2368,0.6393,1164,860,217,533,4720,4643,1585,976,67,152,1,0,amount_present_unused,BUFR-derived records appear beside the alphanumeric SYNOP
+80210099999,"MATECANA, CO",CO,2023,0.204,0.6538,1862,1564,211,542,7465,7488,1820,1462,25,26,1,0,all_groups_zero,BUFR-derived records appear beside the alphanumeric SYNOP
+80370099999,"SAN LUIS, CO",CO,2023,0.2283,0.4414,1168,859,222,533,4615,4637,1605,1001,85,231,1,0,amount_present_unused,BUFR-derived records appear beside the alphanumeric SYNOP
+84472099999,"GEN FAP ARMANDO REVOREDO IGLESIAS, PE",PE,2023,0.2828,0.3789,874,929,379,416,9150,9609,72,91,91,92,0,0,amount_only_in_bufr_records,no change in record classes or amount groups
+84686099999,"TENIENTE ALEJANDRO VELASCO ASTETE INTERNATIONAL, PE",PE,2023,0.2842,0.4188,1357,1634,531,463,13023,13484,48,165,90,75,0,0,amount_only_in_bufr_records,no change in record classes or amount groups
+85488099999,"LA FLORIDA, CI",CI,2023,0.25,0.9545,1739,1482,2003,3983,132,6926,1163,1111,14,0,7,5,all_groups_zero,no change in record classes or amount groups
+85574099999,"ARTURO MERINO BENITEZ INTERNATIONAL, CI",CI,2021,0.2083,0.381,2863,1374,7,1467,8646,8729,1789,810,0,36,0,0,all_groups_zero,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+85682099999,"CARRIEL SUR INTERNATIONAL, CI",CI,2023,0.1176,0.4432,2452,2770,1253,2695,1,6927,1704,2097,30,3,20,45,zero24_vs_subdaily_pos,BUFR-derived records appear beside the alphanumeric SYNOP
+85874099999,"BALMACEDA, CI",CI,2023,0.1639,0.5205,2520,2749,1178,2643,5455,5470,1758,2081,31,2,21,57,zero24_vs_subdaily_pos,BUFR-derived records appear beside the alphanumeric SYNOP
+85934099999,"CARLOS IBANEZ DEL CAMPO INTERNATIONAL, CI",CI,2023,0.2778,0.5098,2534,2761,1164,2657,286,3152,1757,2075,14,1,33,80,zero24_vs_subdaily_pos,BUFR-derived records appear beside the alphanumeric SYNOP
+87791099999,"GOBERNADOR CASTELLO, AR",AR,2023,0.2118,0.3425,8084,8525,423,18,113,121,572,1256,23,1,0,0,all_groups_zero,no change in record classes or amount groups
+87860099999,"COMODORO RIVADAVIA, AR",AR,2023,0.2143,0.4286,7251,8154,711,385,9882,9475,501,1111,20,15,0,0,all_groups_zero,no change in record classes or amount groups
+87904099999,"EL CALAFATE AERO, AR",AR,2019,0.1351,0.434,1119,86,1736,7661,0,0,270,8,4,76,0,0,bufr_synop_no_amount,"alphanumeric SYNOP halved or gone, BUFR-derived records take its place"
+87925099999,"RIO GALLEGOS, AR",AR,2023,0.2653,0.3939,8070,8293,469,235,8888,8962,556,1209,44,18,0,0,all_groups_zero,no change in record classes or amount groups
+87934099999,"RIO GRANDE, AR",AR,2022,0.2269,0.3386,5982,6481,1119,698,8592,8819,326,559,98,58,0,0,all_groups_zero,no change in record classes or amount groups
+A0000812978,"FAYETTE REGIONAL AIR CENTER AIRPORT, TX US",US,2022,0.2519,0.4556,0,0,0,0,24326,20359,0,0,0,0,0,0,no_synop_metar_only,no change in record classes or amount groups

@@ -1,0 +1,6 @@
+station,airport,ideam_code,ideam_name,distance,year,ideam_days_observed,ideam_mm_observed_days,ideam_spike_values_dropped,ideam_wet_days_ge1mm,ideam_dry_days_0mm,wet_metar_rain,wet_gsod_wet,wet_gsod_wet_tol,wet_gsod_zero,wet_gsod_zero_G,wet_gsod_missing,wet_ghcn_wet_tol,wet_ghcn_zero,wet_ghcn_missing,dry_metar_rain,dry_gsod_wet,metar_rain_days_on_observed,metar_rain_ideam_ge0.1mm,metar_rain_ideam_ge1mm,gsod_mm_on_observed_days,share_ideam_wet_days_not_wet_in_gsod_tol,share_ideam_wet_days_not_wet_in_ghcn_tol,share_ideam_wet_days_with_metar_rain
+80028099999,Barranquilla Ernesto Cortissoz,0029045190,AEROPUERTO ERNESTO CORTISSOZ - AUT,same airport (about 3 km in catalogue coordinates),2023,344,4148.3,0,163,137,66,0,0,161,120,2,0,122,41,1,1,81,78,66,17.0,1.0,1.0,0.405
+80110099999,Medellin Olaya Herrera,2701500603,BOMBEROS GUAYABAL - AUT,about 0.7 km from the airport reference point,2023,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,
+80139099999,Puerto Carreno,0038015030,AEROPUERTO PUERTO CARRENO - AUT,same airport,2023,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,
+80210099999,Pereira Matecana,0026125710,AEROPUERTO MATECANA - AUT,same airport,2023,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,
+80370099999,Ipiales San Luis,0052055230,AEROPUERTO SAN LUIS - AUT,same airport,2023,317,819.2,0,111,61,86,32,53,37,14,42,46,14,71,2,2,130,122,86,306.8,0.523,0.586,0.775

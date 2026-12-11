@@ -1,0 +1,899 @@
+{
+ "definitions": {
+  "metar_rain_day": "UTC day with at least one ISD report whose present weather is liquid precipitation at the station (WMO 4677 codes 50-69, 80-84, 91, 92, 95-97, 99; WMO 4680 equivalents; METAR DZ/RA not 'in the vicinity')",
+  "robust_rain_day": "rain reported in >= 2 different clock hours, or a moderate/heavy code",
+  "notwet": "GSOD (or GHCN) has 0, missing, or no record on that UTC day",
+  "notwet_tol": "no wet value on that UTC day nor on the next one (tolerant to the 24-h total being credited to the next day)",
+  "min_rain_days_for_share": 20,
+  "threshold": 0.3
+ },
+ "groups_2023": {
+  "positive_barranquilla": {
+   "stations": 1,
+   "stations_with_enough_metar_rain_days": 1,
+   "stations_with_ghcn_id": 1,
+   "rain_gsod_notwet_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "rain_gsod_notwet_tol_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "robust_gsod_notwet_tol_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "robust_gsod_notwet_tol3_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "amt_gsod_notwet_tol_share": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null,
+    "max": null
+   },
+   "rain_gsod_zero_share": {
+    "n": 1,
+    "p10": 0.9756,
+    "median": 0.9756,
+    "p90": 0.9756,
+    "max": 0.9756
+   },
+   "rain_gsod_missing_share": {
+    "n": 1,
+    "p10": 0.0244,
+    "median": 0.0244,
+    "p90": 0.0244,
+    "max": 0.0244
+   },
+   "dry_gsod_zero_share": {
+    "n": 1,
+    "p10": 0.9965,
+    "median": 0.9965,
+    "p90": 0.9965,
+    "max": 0.9965
+   },
+   "gsod_wetday_ratio": {
+    "n": 1,
+    "p10": 0.0122,
+    "median": 0.0122,
+    "p90": 0.0122,
+    "max": 0.0122
+   },
+   "n_stations_rain_gsod_notwet_share_ge_30": 1,
+   "n_stations_rain_gsod_notwet_share_ge_50": 1,
+   "n_stations_rain_gsod_notwet_share_ge_80": 1,
+   "n_stations_rain_gsod_notwet_tol_share_ge_30": 1,
+   "n_stations_rain_gsod_notwet_tol_share_ge_50": 1,
+   "n_stations_rain_gsod_notwet_tol_share_ge_80": 1,
+   "n_stations_robust_gsod_notwet_tol_share_ge_30": 1,
+   "n_stations_robust_gsod_notwet_tol_share_ge_50": 1,
+   "n_stations_robust_gsod_notwet_tol_share_ge_80": 1,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_30": 1,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_50": 1,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_80": 1,
+   "rain_ghcn_notwet_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "rain_ghcn_notwet_tol_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol3_share": {
+    "n": 1,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "amt_ghcn_notwet_tol_share": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null,
+    "max": null
+   },
+   "rain_ghcn_zero_share": {
+    "n": 1,
+    "p10": 0.5976,
+    "median": 0.5976,
+    "p90": 0.5976,
+    "max": 0.5976
+   },
+   "rain_ghcn_missing_share": {
+    "n": 1,
+    "p10": 0.4024,
+    "median": 0.4024,
+    "p90": 0.4024,
+    "max": 0.4024
+   },
+   "dry_ghcn_zero_share": {
+    "n": 1,
+    "p10": 0.8936,
+    "median": 0.8936,
+    "p90": 0.8936,
+    "max": 0.8936
+   },
+   "ghcn_wetday_ratio": {
+    "n": 1,
+    "p10": 0.0122,
+    "median": 0.0122,
+    "p90": 0.0122,
+    "max": 0.0122
+   },
+   "n_stations_rain_ghcn_notwet_share_ge_30": 1,
+   "n_stations_rain_ghcn_notwet_share_ge_50": 1,
+   "n_stations_rain_ghcn_notwet_share_ge_80": 1,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_30": 1,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_50": 1,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_80": 1,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_30": 1,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_50": 1,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_80": 1,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_30": 1,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_50": 1,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_80": 1,
+   "pooled_rain_days": 82,
+   "pooled_share_rain_gsod_wet": 0.0,
+   "pooled_share_rain_gsod_zero_G": 0.5976,
+   "pooled_share_rain_gsod_zero_H": 0.378,
+   "pooled_share_rain_gsod_zero_I": 0.0,
+   "pooled_share_rain_gsod_zero_AF": 0.0,
+   "pooled_share_rain_gsod_missing": 0.0244,
+   "pooled_rain_days_with_ghcn": 82,
+   "pooled_share_rain_ghcn_wet": 0.0,
+   "pooled_share_rain_ghcn_zero": 0.5976,
+   "pooled_share_rain_ghcn_missing": 0.4024
+  },
+  "flagged": {
+   "stations": 103,
+   "stations_with_enough_metar_rain_days": 103,
+   "stations_with_ghcn_id": 81,
+   "rain_gsod_notwet_share": {
+    "n": 103,
+    "p10": 0.5859,
+    "median": 0.7,
+    "p90": 0.9286,
+    "max": 1.0
+   },
+   "rain_gsod_notwet_tol_share": {
+    "n": 103,
+    "p10": 0.3766,
+    "median": 0.5258,
+    "p90": 0.8616,
+    "max": 1.0
+   },
+   "robust_gsod_notwet_tol_share": {
+    "n": 103,
+    "p10": 0.2564,
+    "median": 0.4635,
+    "p90": 0.8471,
+    "max": 1.0
+   },
+   "robust_gsod_notwet_tol3_share": {
+    "n": 103,
+    "p10": 0.2105,
+    "median": 0.431,
+    "p90": 0.8304,
+    "max": 1.0
+   },
+   "amt_gsod_notwet_tol_share": {
+    "n": 95,
+    "p10": 0.0,
+    "median": 0.1,
+    "p90": 0.4423,
+    "max": 0.7792
+   },
+   "rain_gsod_zero_share": {
+    "n": 103,
+    "p10": 0.2073,
+    "median": 0.5607,
+    "p90": 0.83,
+    "max": 1.0
+   },
+   "rain_gsod_missing_share": {
+    "n": 103,
+    "p10": 0.0,
+    "median": 0.05,
+    "p90": 0.5446,
+    "max": 0.9273
+   },
+   "dry_gsod_zero_share": {
+    "n": 103,
+    "p10": 0.9116,
+    "median": 0.9645,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "gsod_wetday_ratio": {
+    "n": 103,
+    "p10": 0.1692,
+    "median": 0.4203,
+    "p90": 0.5381,
+    "max": 0.7576
+   },
+   "n_stations_rain_gsod_notwet_share_ge_30": 103,
+   "n_stations_rain_gsod_notwet_share_ge_50": 103,
+   "n_stations_rain_gsod_notwet_share_ge_80": 28,
+   "n_stations_rain_gsod_notwet_tol_share_ge_30": 102,
+   "n_stations_rain_gsod_notwet_tol_share_ge_50": 63,
+   "n_stations_rain_gsod_notwet_tol_share_ge_80": 17,
+   "n_stations_robust_gsod_notwet_tol_share_ge_30": 88,
+   "n_stations_robust_gsod_notwet_tol_share_ge_50": 46,
+   "n_stations_robust_gsod_notwet_tol_share_ge_80": 14,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_30": 77,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_50": 38,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_80": 14,
+   "rain_ghcn_notwet_share": {
+    "n": 81,
+    "p10": 0.5381,
+    "median": 0.7045,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "rain_ghcn_notwet_tol_share": {
+    "n": 81,
+    "p10": 0.4167,
+    "median": 0.592,
+    "p90": 0.9856,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol_share": {
+    "n": 81,
+    "p10": 0.2632,
+    "median": 0.547,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol3_share": {
+    "n": 81,
+    "p10": 0.1897,
+    "median": 0.4634,
+    "p90": 0.981,
+    "max": 1.0
+   },
+   "amt_ghcn_notwet_tol_share": {
+    "n": 76,
+    "p10": 0.0563,
+    "median": 0.2714,
+    "p90": 0.7701,
+    "max": 1.0
+   },
+   "rain_ghcn_zero_share": {
+    "n": 81,
+    "p10": 0.12,
+    "median": 0.4416,
+    "p90": 0.6944,
+    "max": 0.9913
+   },
+   "rain_ghcn_missing_share": {
+    "n": 81,
+    "p10": 0.0064,
+    "median": 0.2078,
+    "p90": 0.7281,
+    "max": 1.0
+   },
+   "dry_ghcn_zero_share": {
+    "n": 81,
+    "p10": 0.0873,
+    "median": 0.8043,
+    "p90": 0.9857,
+    "max": 1.0
+   },
+   "ghcn_wetday_ratio": {
+    "n": 81,
+    "p10": 0.0288,
+    "median": 0.3768,
+    "p90": 0.5455,
+    "max": 1.6512
+   },
+   "n_stations_rain_ghcn_notwet_share_ge_30": 78,
+   "n_stations_rain_ghcn_notwet_share_ge_50": 75,
+   "n_stations_rain_ghcn_notwet_share_ge_80": 26,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_30": 77,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_50": 60,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_80": 19,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_30": 72,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_50": 46,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_80": 20,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_30": 67,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_50": 35,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_80": 18,
+   "pooled_rain_days": 12196,
+   "pooled_share_rain_gsod_wet": 0.2704,
+   "pooled_share_rain_gsod_zero_G": 0.4164,
+   "pooled_share_rain_gsod_zero_H": 0.0437,
+   "pooled_share_rain_gsod_zero_I": 0.0,
+   "pooled_share_rain_gsod_zero_AF": 0.0385,
+   "pooled_share_rain_gsod_missing": 0.2309,
+   "pooled_rain_days_with_ghcn": 9489,
+   "pooled_share_rain_ghcn_wet": 0.2898,
+   "pooled_share_rain_ghcn_zero": 0.3749,
+   "pooled_share_rain_ghcn_missing": 0.3353
+  },
+  "control": {
+   "stations": 104,
+   "stations_with_enough_metar_rain_days": 103,
+   "stations_with_ghcn_id": 80,
+   "rain_gsod_notwet_share": {
+    "n": 103,
+    "p10": 0.2121,
+    "median": 0.4286,
+    "p90": 0.5922,
+    "max": 0.8146
+   },
+   "rain_gsod_notwet_tol_share": {
+    "n": 103,
+    "p10": 0.0646,
+    "median": 0.177,
+    "p90": 0.4364,
+    "max": 0.7122
+   },
+   "robust_gsod_notwet_tol_share": {
+    "n": 103,
+    "p10": 0.0114,
+    "median": 0.0972,
+    "p90": 0.3704,
+    "max": 0.6864
+   },
+   "robust_gsod_notwet_tol3_share": {
+    "n": 103,
+    "p10": 0.0,
+    "median": 0.08,
+    "p90": 0.2667,
+    "max": 0.6568
+   },
+   "amt_gsod_notwet_tol_share": {
+    "n": 100,
+    "p10": 0.0,
+    "median": 0.0323,
+    "p90": 0.1935,
+    "max": 0.5231
+   },
+   "rain_gsod_zero_share": {
+    "n": 103,
+    "p10": 0.124,
+    "median": 0.3939,
+    "p90": 0.5243,
+    "max": 0.7561
+   },
+   "rain_gsod_missing_share": {
+    "n": 103,
+    "p10": 0.0,
+    "median": 0.0105,
+    "p90": 0.1735,
+    "max": 0.5
+   },
+   "dry_gsod_zero_share": {
+    "n": 103,
+    "p10": 0.8235,
+    "median": 0.9208,
+    "p90": 0.9878,
+    "max": 1.0
+   },
+   "gsod_wetday_ratio": {
+    "n": 103,
+    "p10": 0.619,
+    "median": 0.8673,
+    "p90": 1.3778,
+    "max": 2.3333
+   },
+   "n_stations_rain_gsod_notwet_share_ge_30": 80,
+   "n_stations_rain_gsod_notwet_share_ge_50": 29,
+   "n_stations_rain_gsod_notwet_share_ge_80": 1,
+   "n_stations_rain_gsod_notwet_tol_share_ge_30": 19,
+   "n_stations_rain_gsod_notwet_tol_share_ge_50": 4,
+   "n_stations_rain_gsod_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_gsod_notwet_tol_share_ge_30": 13,
+   "n_stations_robust_gsod_notwet_tol_share_ge_50": 3,
+   "n_stations_robust_gsod_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_30": 10,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_50": 2,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_80": 0,
+   "rain_ghcn_notwet_share": {
+    "n": 80,
+    "p10": 0.1885,
+    "median": 0.4444,
+    "p90": 0.8056,
+    "max": 1.0
+   },
+   "rain_ghcn_notwet_tol_share": {
+    "n": 80,
+    "p10": 0.0929,
+    "median": 0.2716,
+    "p90": 0.6759,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol_share": {
+    "n": 80,
+    "p10": 0.0506,
+    "median": 0.2058,
+    "p90": 0.6535,
+    "max": 1.0
+   },
+   "robust_ghcn_notwet_tol3_share": {
+    "n": 80,
+    "p10": 0.0127,
+    "median": 0.1184,
+    "p90": 0.5507,
+    "max": 1.0
+   },
+   "amt_ghcn_notwet_tol_share": {
+    "n": 78,
+    "p10": 0.0235,
+    "median": 0.1313,
+    "p90": 0.6,
+    "max": 1.0
+   },
+   "rain_ghcn_zero_share": {
+    "n": 80,
+    "p10": 0.092,
+    "median": 0.243,
+    "p90": 0.4513,
+    "max": 0.5818
+   },
+   "rain_ghcn_missing_share": {
+    "n": 80,
+    "p10": 0.0,
+    "median": 0.0571,
+    "p90": 0.6622,
+    "max": 1.0
+   },
+   "dry_ghcn_zero_share": {
+    "n": 80,
+    "p10": 0.0843,
+    "median": 0.8807,
+    "p90": 0.9742,
+    "max": 0.9956
+   },
+   "ghcn_wetday_ratio": {
+    "n": 80,
+    "p10": 0.2169,
+    "median": 0.7901,
+    "p90": 1.25,
+    "max": 2.4138
+   },
+   "n_stations_rain_ghcn_notwet_share_ge_30": 58,
+   "n_stations_rain_ghcn_notwet_share_ge_50": 33,
+   "n_stations_rain_ghcn_notwet_share_ge_80": 10,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_30": 35,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_50": 15,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_80": 7,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_30": 25,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_50": 13,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_80": 7,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_30": 22,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_50": 13,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_80": 6,
+   "pooled_rain_days": 11436,
+   "pooled_share_rain_gsod_wet": 0.5952,
+   "pooled_share_rain_gsod_zero_G": 0.2911,
+   "pooled_share_rain_gsod_zero_H": 0.0267,
+   "pooled_share_rain_gsod_zero_I": 0.0,
+   "pooled_share_rain_gsod_zero_AF": 0.0213,
+   "pooled_share_rain_gsod_missing": 0.0657,
+   "pooled_rain_days_with_ghcn": 9185,
+   "pooled_share_rain_ghcn_wet": 0.5243,
+   "pooled_share_rain_ghcn_zero": 0.2464,
+   "pooled_share_rain_ghcn_missing": 0.2293
+  },
+  "negative_us_asos": {
+   "stations": 20,
+   "stations_with_enough_metar_rain_days": 20,
+   "stations_with_ghcn_id": 20,
+   "rain_gsod_notwet_share": {
+    "n": 20,
+    "p10": 0.193,
+    "median": 0.3724,
+    "p90": 0.457,
+    "max": 0.5068
+   },
+   "rain_gsod_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.0373,
+    "median": 0.0972,
+    "p90": 0.1525,
+    "max": 0.2703
+   },
+   "robust_gsod_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.0233,
+    "median": 0.049,
+    "p90": 0.1017,
+    "max": 0.1684
+   },
+   "robust_gsod_notwet_tol3_share": {
+    "n": 20,
+    "p10": 0.0,
+    "median": 0.0361,
+    "p90": 0.0843,
+    "max": 0.1273
+   },
+   "amt_gsod_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0088
+   },
+   "rain_gsod_zero_share": {
+    "n": 20,
+    "p10": 0.193,
+    "median": 0.3724,
+    "p90": 0.457,
+    "max": 0.5068
+   },
+   "rain_gsod_missing_share": {
+    "n": 20,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0062
+   },
+   "dry_gsod_zero_share": {
+    "n": 20,
+    "p10": 0.7972,
+    "median": 0.8657,
+    "p90": 0.9072,
+    "max": 0.9388
+   },
+   "gsod_wetday_ratio": {
+    "n": 20,
+    "p10": 0.7887,
+    "median": 0.8963,
+    "p90": 1.1193,
+    "max": 1.1379
+   },
+   "n_stations_rain_gsod_notwet_share_ge_30": 15,
+   "n_stations_rain_gsod_notwet_share_ge_50": 1,
+   "n_stations_rain_gsod_notwet_share_ge_80": 0,
+   "n_stations_rain_gsod_notwet_tol_share_ge_30": 0,
+   "n_stations_rain_gsod_notwet_tol_share_ge_50": 0,
+   "n_stations_rain_gsod_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_gsod_notwet_tol_share_ge_30": 0,
+   "n_stations_robust_gsod_notwet_tol_share_ge_50": 0,
+   "n_stations_robust_gsod_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_30": 0,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_50": 0,
+   "n_stations_robust_gsod_notwet_tol3_share_ge_80": 0,
+   "rain_ghcn_notwet_share": {
+    "n": 20,
+    "p10": 0.1838,
+    "median": 0.2744,
+    "p90": 0.3737,
+    "max": 0.4527
+   },
+   "rain_ghcn_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.087,
+    "median": 0.2119,
+    "p90": 0.2746,
+    "max": 0.3716
+   },
+   "robust_ghcn_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.0458,
+    "median": 0.1441,
+    "p90": 0.2087,
+    "max": 0.2651
+   },
+   "robust_ghcn_notwet_tol3_share": {
+    "n": 20,
+    "p10": 0.008,
+    "median": 0.0361,
+    "p90": 0.0723,
+    "max": 0.1263
+   },
+   "amt_ghcn_notwet_tol_share": {
+    "n": 20,
+    "p10": 0.0526,
+    "median": 0.097,
+    "p90": 0.1532,
+    "max": 0.2069
+   },
+   "rain_ghcn_zero_share": {
+    "n": 20,
+    "p10": 0.1838,
+    "median": 0.2744,
+    "p90": 0.3737,
+    "max": 0.4527
+   },
+   "rain_ghcn_missing_share": {
+    "n": 20,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "dry_ghcn_zero_share": {
+    "n": 20,
+    "p10": 0.9252,
+    "median": 0.9454,
+    "p90": 0.9727,
+    "max": 0.9864
+   },
+   "ghcn_wetday_ratio": {
+    "n": 20,
+    "p10": 0.7172,
+    "median": 0.8158,
+    "p90": 1.0183,
+    "max": 1.0575
+   },
+   "n_stations_rain_ghcn_notwet_share_ge_30": 8,
+   "n_stations_rain_ghcn_notwet_share_ge_50": 0,
+   "n_stations_rain_ghcn_notwet_share_ge_80": 0,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_30": 2,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_50": 0,
+   "n_stations_rain_ghcn_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_30": 0,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_50": 0,
+   "n_stations_robust_ghcn_notwet_tol_share_ge_80": 0,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_30": 0,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_50": 0,
+   "n_stations_robust_ghcn_notwet_tol3_share_ge_80": 0,
+   "pooled_rain_days": 2696,
+   "pooled_share_rain_gsod_wet": 0.6591,
+   "pooled_share_rain_gsod_zero_G": 0.3342,
+   "pooled_share_rain_gsod_zero_H": 0.0059,
+   "pooled_share_rain_gsod_zero_I": 0.0,
+   "pooled_share_rain_gsod_zero_AF": 0.0004,
+   "pooled_share_rain_gsod_missing": 0.0004,
+   "pooled_rain_days_with_ghcn": 2696,
+   "pooled_share_rain_ghcn_wet": 0.7259,
+   "pooled_share_rain_ghcn_zero": 0.2741,
+   "pooled_share_rain_ghcn_missing": 0.0
+  }
+ },
+ "ghcn_outcome_by_gsod_value_2023_source_S_stations": {
+  "stations": 73,
+  "days": {
+   "gsod_miss -> ghcn_absent": 1297,
+   "gsod_norec -> ghcn_absent": 568,
+   "gsod_wet -> ghcn_absent": 743,
+   "gsod_wet -> ghcn_qc_flagged": 18,
+   "gsod_wet -> ghcn_wet": 4168,
+   "gsod_zero_A -> ghcn_absent": 658,
+   "gsod_zero_B -> ghcn_absent": 673,
+   "gsod_zero_C -> ghcn_absent": 1500,
+   "gsod_zero_D -> ghcn_zero": 125,
+   "gsod_zero_E -> ghcn_absent": 97,
+   "gsod_zero_F -> ghcn_zero": 745,
+   "gsod_zero_G -> ghcn_qc_flagged": 2,
+   "gsod_zero_G -> ghcn_zero": 11924,
+   "gsod_zero_H -> ghcn_absent": 551,
+   "gsod_zero_I -> ghcn_absent": 3576
+  }
+ },
+ "verdict": {
+  "rule": ">= 30 % of METAR rain days recorded as 0 or missing in at least ~20 stations outside Barranquilla, negative control clean",
+  "all_rain_days_tolerant": {
+   "stations": 121,
+   "flagged": 102,
+   "control": 19,
+   "non_us": 89,
+   "ge_50": 67,
+   "ge_80": 17,
+   "with_ghcn_id": 95,
+   "also_ge_30_in_ghcn": 78,
+   "by_country": {
+    "US": 32,
+    "CA": 12,
+    "MX": 9,
+    "CH": 8,
+    "CI": 8,
+    "CO": 7,
+    "AR": 7,
+    "SP": 5,
+    "GR": 5,
+    "SW": 2,
+    "LG": 2,
+    "KZ": 2,
+    "IS": 2,
+    "MV": 2,
+    "JA": 2,
+    "BC": 2,
+    "PE": 2,
+    "NO": 1,
+    "FI": 1,
+    "UK": 1,
+    "DA": 1,
+    "GI": 1,
+    "RI": 1,
+    "CY": 1,
+    "SH": 1,
+    "KE": 1,
+    "BY": 1,
+    "NL": 1,
+    "AS": 1
+   },
+   "metric": "rain_gsod_notwet_tol_share",
+   "negative_control": {
+    "stations": 20,
+    "median": 0.0972,
+    "max": 0.2703,
+    "n_ge_30": 0
+   }
+  },
+  "robust_rain_days_tolerant": {
+   "stations": 97,
+   "flagged": 84,
+   "control": 13,
+   "non_us": 67,
+   "ge_50": 48,
+   "ge_80": 14,
+   "with_ghcn_id": 79,
+   "also_ge_30_in_ghcn": 70,
+   "by_country": {
+    "US": 30,
+    "CA": 12,
+    "MX": 6,
+    "CO": 6,
+    "CI": 6,
+    "AR": 5,
+    "GR": 4,
+    "CH": 3,
+    "SW": 2,
+    "SP": 2,
+    "LG": 2,
+    "MV": 2,
+    "BC": 2,
+    "PE": 2,
+    "NO": 1,
+    "FI": 1,
+    "UK": 1,
+    "DA": 1,
+    "GI": 1,
+    "RI": 1,
+    "CY": 1,
+    "KZ": 1,
+    "IS": 1,
+    "JA": 1,
+    "SH": 1,
+    "KE": 1,
+    "BY": 1
+   },
+   "metric": "robust_gsod_notwet_tol_share",
+   "negative_control": {
+    "stations": 20,
+    "median": 0.049,
+    "max": 0.1684,
+    "n_ge_30": 0
+   }
+  },
+  "strict_same_day_negative_control": {
+   "metric": "rain_gsod_notwet_share",
+   "median": 0.3724,
+   "max": 0.5068,
+   "n_ge_30": 15
+  },
+  "ghcn_negative_control": {
+   "metric": "robust_ghcn_notwet_tol3_share",
+   "median": 0.0361,
+   "max": 0.1263
+  },
+  "confirmed_robust_by_form": {
+   "missing/reported_mostly_kept": 16,
+   "zero/none_reported": 7,
+   "missing/none_reported": 7,
+   "zero/reported_mostly_kept": 45,
+   "zero/reported_and_dropped": 13,
+   "missing/reported_and_dropped": 9
+  },
+  "confirmed_robust_ghcn_sources": {
+   "E": 6,
+   "no_ghcn_id": 18,
+   "S": 34,
+   "no_ghcn_values": 7,
+   "W": 26,
+   "C": 6
+  }
+ },
+ "persistence_2016_2024": {
+  "note": "flagged stations confirmed in 2023 (robust rain days, tolerant window), followed over 2016-2024; Barranquilla excluded from the counts",
+  "stations": 84,
+  "onset_year": {
+   "2017": 2,
+   "2018": 3,
+   "2019": 2,
+   "2020": 5,
+   "2021": 9,
+   "2022": 16,
+   "2023": 39,
+   "<=2016": 8
+  },
+  "by_year": {
+   "2016": {
+    "stations_with_value": 83,
+    "median": 0.1507,
+    "n_ge_30": 26,
+    "n_ge_50": 17,
+    "n_ge_80": 10
+   },
+   "2017": {
+    "stations_with_value": 83,
+    "median": 0.1848,
+    "n_ge_30": 28,
+    "n_ge_50": 16,
+    "n_ge_80": 6
+   },
+   "2018": {
+    "stations_with_value": 83,
+    "median": 0.156,
+    "n_ge_30": 29,
+    "n_ge_50": 17,
+    "n_ge_80": 5
+   },
+   "2019": {
+    "stations_with_value": 82,
+    "median": 0.1972,
+    "n_ge_30": 30,
+    "n_ge_50": 19,
+    "n_ge_80": 5
+   },
+   "2020": {
+    "stations_with_value": 84,
+    "median": 0.239,
+    "n_ge_30": 33,
+    "n_ge_50": 19,
+    "n_ge_80": 9
+   },
+   "2021": {
+    "stations_with_value": 84,
+    "median": 0.2899,
+    "n_ge_30": 41,
+    "n_ge_50": 21,
+    "n_ge_80": 10
+   },
+   "2022": {
+    "stations_with_value": 83,
+    "median": 0.3386,
+    "n_ge_30": 45,
+    "n_ge_50": 23,
+    "n_ge_80": 8
+   },
+   "2023": {
+    "stations_with_value": 84,
+    "median": 0.5205,
+    "n_ge_30": 84,
+    "n_ge_50": 45,
+    "n_ge_80": 14
+   },
+   "2024": {
+    "stations_with_value": 84,
+    "median": 0.3913,
+    "n_ge_30": 54,
+    "n_ge_50": 34,
+    "n_ge_80": 18
+   }
+  }
+ }
+}

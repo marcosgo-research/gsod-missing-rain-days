@@ -1,0 +1,110 @@
+{
+ "rows": 37407,
+ "stations": 11768,
+ "by_year": {
+  "2019": {
+   "rows": 10843,
+   "scan": [
+    "step2_all_stations"
+   ],
+   "affected_yes": 167,
+   "affected_no": 5066,
+   "untested": 5610,
+   "cause_class_of_affected": {
+    "no_synop_or_synop_without_amounts": 34,
+    "zeros_in_alphanumeric_reports": 41,
+    "amounts_present_not_used": 8,
+    "bufr_records_without_usable_amount": 6,
+    "zero24_contradicted_by_subdaily": 5,
+    "not_scanned": 73
+   },
+   "affected_non_us": 91
+  },
+  "2020": {
+   "rows": 1996,
+   "scan": [
+    "step3_18_countries"
+   ],
+   "affected_yes": 52,
+   "affected_no": 1658,
+   "untested": 286,
+   "cause_class_of_affected": {
+    "bufr_records_without_usable_amount": 10,
+    "no_synop_or_synop_without_amounts": 13,
+    "zero24_contradicted_by_subdaily": 7,
+    "zeros_in_alphanumeric_reports": 22
+   },
+   "affected_non_us": 52
+  },
+  "2021": {
+   "rows": 1980,
+   "scan": [
+    "step3_18_countries"
+   ],
+   "affected_yes": 55,
+   "affected_no": 1650,
+   "untested": 275,
+   "cause_class_of_affected": {
+    "bufr_records_without_usable_amount": 2,
+    "zero24_contradicted_by_subdaily": 6,
+    "zeros_in_alphanumeric_reports": 31,
+    "no_synop_or_synop_without_amounts": 15,
+    "amounts_present_not_used": 1
+   },
+   "affected_non_us": 55
+  },
+  "2022": {
+   "rows": 1940,
+   "scan": [
+    "step3_18_countries"
+   ],
+   "affected_yes": 85,
+   "affected_no": 1529,
+   "untested": 326,
+   "cause_class_of_affected": {
+    "zero24_contradicted_by_subdaily": 5,
+    "bufr_records_without_usable_amount": 33,
+    "zeros_in_alphanumeric_reports": 35,
+    "no_synop_or_synop_without_amounts": 5,
+    "amounts_present_not_used": 7
+   },
+   "affected_non_us": 85
+  },
+  "2023": {
+   "rows": 10286,
+   "scan": [
+    "step2_all_stations"
+   ],
+   "affected_yes": 268,
+   "affected_no": 4761,
+   "untested": 5257,
+   "cause_class_of_affected": {
+    "amounts_present_not_used": 46,
+    "bufr_records_without_usable_amount": 40,
+    "no_synop_or_synop_without_amounts": 31,
+    "zero24_contradicted_by_subdaily": 12,
+    "zeros_in_alphanumeric_reports": 69,
+    "not_scanned": 70
+   },
+   "affected_non_us": 195
+  },
+  "2024": {
+   "rows": 10362,
+   "scan": [
+    "step2_all_stations"
+   ],
+   "affected_yes": 333,
+   "affected_no": 4868,
+   "untested": 5161,
+   "cause_class_of_affected": {
+    "zeros_in_alphanumeric_reports": 59,
+    "no_synop_or_synop_without_amounts": 37,
+    "bufr_records_without_usable_amount": 113,
+    "amounts_present_not_used": 18,
+    "zero24_contradicted_by_subdaily": 9,
+    "not_scanned": 97
+   },
+   "affected_non_us": 234
+  }
+ }
+}

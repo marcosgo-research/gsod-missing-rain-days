@@ -1,0 +1,982 @@
+{
+ "scan": {
+  "years": [
+   2019,
+   2023,
+   2024
+  ],
+  "by_year": {
+   "2019": {
+    "gsod_stations_ge300_days": 10843,
+    "no_isd_file_or_error": 0,
+    "no_precipitation_record": 3483,
+    "record_but_under_20_robust_rain_days": 2127,
+    "tested": 5233,
+    "affected": 167,
+    "no_record_but_testable": 1801,
+    "no_record_but_testable_days": {
+     "gsod_zero_I": 374717,
+     "gsod_zero_H": 1614,
+     "gsod_missing_days": 245114,
+     "gsod_zero_G": 5296,
+     "gsod_zero_AF": 3139,
+     "gsod_wet_days": 19600
+    },
+    "affected_lost_mostly_as_zero": 93,
+    "affected_lost_mostly_as_missing": 74,
+    "us_asos_type": {
+     "group": "us_asos_type",
+     "stations": 921,
+     "n_ge30": 16,
+     "pct_ge30": 1.74,
+     "lo_ge30": 1.07,
+     "hi_ge30": 2.8,
+     "n_ge50": 6,
+     "pct_ge50": 0.65,
+     "lo_ge50": 0.3,
+     "hi_ge50": 1.41,
+     "n_ge80": 1,
+     "pct_ge80": 0.11,
+     "lo_ge80": 0.02,
+     "hi_ge80": 0.61,
+     "median_share_lost_pct": 4.7
+    },
+    "us_asos_type_percentiles_share_lost_pct": {
+     "50": 4.7,
+     "90": 14.8,
+     "95": 19.6,
+     "99": 37.3
+    },
+    "sensitivity_valid_days": {
+     "100": {
+      "group": "valid>=100",
+      "stations": 5233,
+      "n_ge30": 167,
+      "pct_ge30": 3.19,
+      "lo_ge30": 2.75,
+      "hi_ge30": 3.7,
+      "n_ge50": 49,
+      "pct_ge50": 0.94,
+      "lo_ge50": 0.71,
+      "hi_ge50": 1.24,
+      "n_ge80": 8,
+      "pct_ge80": 0.15,
+      "lo_ge80": 0.08,
+      "hi_ge80": 0.3,
+      "median_share_lost_pct": 4.4
+     },
+     "200": {
+      "group": "valid>=200",
+      "stations": 3938,
+      "n_ge30": 89,
+      "pct_ge30": 2.26,
+      "lo_ge30": 1.84,
+      "hi_ge30": 2.77,
+      "n_ge50": 23,
+      "pct_ge50": 0.58,
+      "lo_ge50": 0.39,
+      "hi_ge50": 0.87,
+      "n_ge80": 5,
+      "pct_ge80": 0.13,
+      "lo_ge80": 0.05,
+      "hi_ge80": 0.3,
+      "median_share_lost_pct": 4.0
+     },
+     "300": {
+      "group": "valid>=300",
+      "stations": 3285,
+      "n_ge30": 54,
+      "pct_ge30": 1.64,
+      "lo_ge30": 1.26,
+      "hi_ge30": 2.14,
+      "n_ge50": 17,
+      "pct_ge50": 0.52,
+      "lo_ge50": 0.32,
+      "hi_ge50": 0.83,
+      "n_ge80": 5,
+      "pct_ge80": 0.15,
+      "lo_ge80": 0.07,
+      "hi_ge80": 0.36,
+      "median_share_lost_pct": 4.0
+     }
+    },
+    "ghcn": {
+     "affected_with_ghcn_id": 105,
+     "affected_with_ghcn_values": 81,
+     "of_those_ghcn_also_ge30": 66,
+     "by_main_source": {
+      "S": {
+       "stations": 21,
+       "ghcn_also_ge30": 19
+      },
+      "national_or_other": {
+       "stations": 23,
+       "ghcn_also_ge30": 18
+      },
+      "W": {
+       "stations": 37,
+       "ghcn_also_ge30": 29
+      }
+     }
+    },
+    "wet_days_per_metar_rain_day_median": {
+     "affected": 0.528,
+     "not_affected": 1.044,
+     "us_asos_type": 0.969
+    }
+   },
+   "2023": {
+    "gsod_stations_ge300_days": 10286,
+    "no_isd_file_or_error": 0,
+    "no_precipitation_record": 3290,
+    "record_but_under_20_robust_rain_days": 1967,
+    "tested": 5029,
+    "affected": 268,
+    "no_record_but_testable": 1840,
+    "no_record_but_testable_days": {
+     "gsod_zero_I": 378458,
+     "gsod_zero_H": 2809,
+     "gsod_missing_days": 257460,
+     "gsod_zero_G": 5134,
+     "gsod_zero_AF": 3717,
+     "gsod_wet_days": 14920
+    },
+    "affected_lost_mostly_as_zero": 140,
+    "affected_lost_mostly_as_missing": 128,
+    "us_asos_type": {
+     "group": "us_asos_type",
+     "stations": 927,
+     "n_ge30": 13,
+     "pct_ge30": 1.4,
+     "lo_ge30": 0.82,
+     "hi_ge30": 2.38,
+     "n_ge50": 6,
+     "pct_ge50": 0.65,
+     "lo_ge50": 0.3,
+     "hi_ge50": 1.4,
+     "n_ge80": 2,
+     "pct_ge80": 0.22,
+     "lo_ge80": 0.06,
+     "hi_ge80": 0.78,
+     "median_share_lost_pct": 5.0
+    },
+    "us_asos_type_percentiles_share_lost_pct": {
+     "50": 5.0,
+     "90": 15.6,
+     "95": 19.6,
+     "99": 38.1
+    },
+    "sensitivity_valid_days": {
+     "100": {
+      "group": "valid>=100",
+      "stations": 5029,
+      "n_ge30": 268,
+      "pct_ge30": 5.33,
+      "lo_ge30": 4.74,
+      "hi_ge30": 5.98,
+      "n_ge50": 103,
+      "pct_ge50": 2.05,
+      "lo_ge50": 1.69,
+      "hi_ge50": 2.48,
+      "n_ge80": 21,
+      "pct_ge80": 0.42,
+      "lo_ge80": 0.27,
+      "hi_ge80": 0.64,
+      "median_share_lost_pct": 4.5
+     },
+     "200": {
+      "group": "valid>=200",
+      "stations": 4076,
+      "n_ge30": 160,
+      "pct_ge30": 3.93,
+      "lo_ge30": 3.37,
+      "hi_ge30": 4.57,
+      "n_ge50": 62,
+      "pct_ge50": 1.52,
+      "lo_ge50": 1.19,
+      "hi_ge50": 1.95,
+      "n_ge80": 12,
+      "pct_ge80": 0.29,
+      "lo_ge80": 0.17,
+      "hi_ge80": 0.51,
+      "median_share_lost_pct": 4.1
+     },
+     "300": {
+      "group": "valid>=300",
+      "stations": 3639,
+      "n_ge30": 90,
+      "pct_ge30": 2.47,
+      "lo_ge30": 2.02,
+      "hi_ge30": 3.03,
+      "n_ge50": 25,
+      "pct_ge50": 0.69,
+      "lo_ge50": 0.47,
+      "hi_ge50": 1.01,
+      "n_ge80": 9,
+      "pct_ge80": 0.25,
+      "lo_ge80": 0.13,
+      "hi_ge80": 0.47,
+      "median_share_lost_pct": 3.9
+     }
+    },
+    "ghcn": {
+     "affected_with_ghcn_id": 189,
+     "affected_with_ghcn_values": 139,
+     "of_those_ghcn_also_ge30": 109,
+     "by_main_source": {
+      "national_or_other": {
+       "stations": 30,
+       "ghcn_also_ge30": 12
+      },
+      "S": {
+       "stations": 72,
+       "ghcn_also_ge30": 63
+      },
+      "W": {
+       "stations": 37,
+       "ghcn_also_ge30": 34
+      }
+     }
+    },
+    "wet_days_per_metar_rain_day_median": {
+     "affected": 0.522,
+     "not_affected": 1.037,
+     "us_asos_type": 0.957
+    }
+   },
+   "2024": {
+    "gsod_stations_ge300_days": 10362,
+    "no_isd_file_or_error": 0,
+    "no_precipitation_record": 3284,
+    "record_but_under_20_robust_rain_days": 1877,
+    "tested": 5201,
+    "affected": 333,
+    "no_record_but_testable": 1801,
+    "no_record_but_testable_days": {
+     "gsod_zero_I": 362311,
+     "gsod_zero_H": 2263,
+     "gsod_missing_days": 248101,
+     "gsod_zero_G": 5606,
+     "gsod_zero_AF": 3463,
+     "gsod_wet_days": 15187
+    },
+    "affected_lost_mostly_as_zero": 149,
+    "affected_lost_mostly_as_missing": 184,
+    "us_asos_type": {
+     "group": "us_asos_type",
+     "stations": 887,
+     "n_ge30": 13,
+     "pct_ge30": 1.47,
+     "lo_ge30": 0.86,
+     "hi_ge30": 2.49,
+     "n_ge50": 5,
+     "pct_ge50": 0.56,
+     "lo_ge50": 0.24,
+     "hi_ge50": 1.31,
+     "n_ge80": 1,
+     "pct_ge80": 0.11,
+     "lo_ge80": 0.02,
+     "hi_ge80": 0.64,
+     "median_share_lost_pct": 5.1
+    },
+    "us_asos_type_percentiles_share_lost_pct": {
+     "50": 5.1,
+     "90": 14.7,
+     "95": 19.8,
+     "99": 40.7
+    },
+    "sensitivity_valid_days": {
+     "100": {
+      "group": "valid>=100",
+      "stations": 5201,
+      "n_ge30": 333,
+      "pct_ge30": 6.4,
+      "lo_ge30": 5.77,
+      "hi_ge30": 7.1,
+      "n_ge50": 128,
+      "pct_ge50": 2.46,
+      "lo_ge50": 2.07,
+      "hi_ge50": 2.92,
+      "n_ge80": 24,
+      "pct_ge80": 0.46,
+      "lo_ge80": 0.31,
+      "hi_ge80": 0.69,
+      "median_share_lost_pct": 5.3
+     },
+     "200": {
+      "group": "valid>=200",
+      "stations": 4220,
+      "n_ge30": 181,
+      "pct_ge30": 4.29,
+      "lo_ge30": 3.72,
+      "hi_ge30": 4.94,
+      "n_ge50": 43,
+      "pct_ge50": 1.02,
+      "lo_ge50": 0.76,
+      "hi_ge50": 1.37,
+      "n_ge80": 14,
+      "pct_ge80": 0.33,
+      "lo_ge80": 0.2,
+      "hi_ge80": 0.56,
+      "median_share_lost_pct": 4.8
+     },
+     "300": {
+      "group": "valid>=300",
+      "stations": 3650,
+      "n_ge30": 71,
+      "pct_ge30": 1.95,
+      "lo_ge30": 1.55,
+      "hi_ge30": 2.45,
+      "n_ge50": 13,
+      "pct_ge50": 0.36,
+      "lo_ge50": 0.21,
+      "hi_ge50": 0.61,
+      "n_ge80": 4,
+      "pct_ge80": 0.11,
+      "lo_ge80": 0.04,
+      "hi_ge80": 0.28,
+      "median_share_lost_pct": 4.6
+     }
+    },
+    "ghcn": {
+     "affected_with_ghcn_id": 193,
+     "affected_with_ghcn_values": 129,
+     "of_those_ghcn_also_ge30": 90,
+     "by_main_source": {
+      "S": {
+       "stations": 52,
+       "ghcn_also_ge30": 43
+      },
+      "national_or_other": {
+       "stations": 29,
+       "ghcn_also_ge30": 12
+      },
+      "W": {
+       "stations": 48,
+       "ghcn_also_ge30": 35
+      }
+     }
+    },
+    "wet_days_per_metar_rain_day_median": {
+     "affected": 0.525,
+     "not_affected": 1.018,
+     "us_asos_type": 0.962
+    }
+   }
+  },
+  "downstream_within_station": {
+   "note": "affected station-years against the median of the same station's years with < 15 % lost (at least two); [q25, median, q75]",
+   "station_years": 111,
+   "stations": 111,
+   "annual_total_ratio": [
+    0.454,
+    0.585,
+    0.706
+   ],
+   "wet_day_count_ratio": [
+    0.542,
+    0.642,
+    0.708
+   ],
+   "metar_robust_rain_day_ratio": [
+    0.895,
+    0.983,
+    1.101
+   ],
+   "by_severity": {
+    "30-50": {
+     "station_years": 90,
+     "annual_total_ratio": [
+      0.529,
+      0.627,
+      0.751
+     ],
+     "wet_day_count_ratio": [
+      0.604,
+      0.679,
+      0.723
+     ]
+    },
+    "50-80": {
+     "station_years": 19,
+     "annual_total_ratio": [
+      0.242,
+      0.311,
+      0.512
+     ],
+     "wet_day_count_ratio": [
+      0.345,
+      0.403,
+      0.528
+     ]
+    }
+   }
+  },
+  "stations_ever_affected": 600,
+  "stations_tested_any_year": 6220,
+  "affected_years_per_station": {
+   "1": 456,
+   "2": 120,
+   "3": 24
+  }
+ },
+ "gauges": {
+  "rule": "2023; usable gauge = >= 250 days and >= 15 days with >= 1 mm; confirms = >= 30 % of gauge wet days with no wet GSOD value at the best single day offset and GSOD total under 75 % of the gauge total on the same days; contradicts = under 20 % of wet days missed and total at or above 75 %; verdict from the nearest separate gauge, else from the same-station national record",
+  "decisive_table": {
+   "metar_confirmed": {
+    "stations": 97,
+    "confirms": 36,
+    "inconclusive": 10,
+    "contradicts": 1,
+    "no_usable_gauge": 50
+   },
+   "positive_barranquilla": {
+    "stations": 1,
+    "confirms": 1,
+    "inconclusive": 0,
+    "contradicts": 0,
+    "no_usable_gauge": 0
+   },
+   "not_confirmed_flagged_or_control": {
+    "stations": 110,
+    "confirms": 11,
+    "inconclusive": 10,
+    "contradicts": 29,
+    "no_usable_gauge": 60
+   },
+   "negative_us_asos": {
+    "stations": 20,
+    "confirms": 1,
+    "inconclusive": 2,
+    "contradicts": 15,
+    "no_usable_gauge": 2
+   }
+  },
+  "sensitivity_wet_days_only": {
+   "metar_confirmed": {
+    "stations": 97,
+    "confirms": 42,
+    "inconclusive": 4,
+    "contradicts": 1,
+    "no_usable_gauge": 50
+   },
+   "positive_barranquilla": {
+    "stations": 1,
+    "confirms": 1,
+    "inconclusive": 0,
+    "contradicts": 0,
+    "no_usable_gauge": 0
+   },
+   "not_confirmed_flagged_or_control": {
+    "stations": 110,
+    "confirms": 15,
+    "inconclusive": 5,
+    "contradicts": 30,
+    "no_usable_gauge": 60
+   },
+   "negative_us_asos": {
+    "stations": 20,
+    "confirms": 1,
+    "inconclusive": 1,
+    "contradicts": 16,
+    "no_usable_gauge": 2
+   }
+  },
+  "by_separate_gauge_only": {
+   "metar_confirmed": {
+    "stations": 97,
+    "confirms": 27,
+    "inconclusive": 7,
+    "contradicts": 1,
+    "no_usable_gauge": 62
+   },
+   "positive_barranquilla": {
+    "stations": 1,
+    "confirms": 1,
+    "inconclusive": 0,
+    "contradicts": 0,
+    "no_usable_gauge": 0
+   },
+   "not_confirmed_flagged_or_control": {
+    "stations": 110,
+    "confirms": 7,
+    "inconclusive": 10,
+    "contradicts": 23,
+    "no_usable_gauge": 70
+   },
+   "negative_us_asos": {
+    "stations": 20,
+    "confirms": 1,
+    "inconclusive": 2,
+    "contradicts": 15,
+    "no_usable_gauge": 2
+   }
+  },
+  "by_same_station_record_only": {
+   "metar_confirmed": {
+    "stations": 97,
+    "confirms": 9,
+    "inconclusive": 4,
+    "contradicts": 4,
+    "no_usable_gauge": 80
+   },
+   "positive_barranquilla": {
+    "stations": 1,
+    "confirms": 0,
+    "inconclusive": 0,
+    "contradicts": 0,
+    "no_usable_gauge": 1
+   },
+   "not_confirmed_flagged_or_control": {
+    "stations": 110,
+    "confirms": 5,
+    "inconclusive": 2,
+    "contradicts": 13,
+    "no_usable_gauge": 90
+   },
+   "negative_us_asos": {
+    "stations": 20,
+    "confirms": 0,
+    "inconclusive": 0,
+    "contradicts": 0,
+    "no_usable_gauge": 20
+   }
+  },
+  "metar_confirmed_by_country": {
+   "US": {
+    "no_usable_gauge": 12,
+    "confirms": 15,
+    "contradicts": 1,
+    "inconclusive": 2
+   },
+   "CA": {
+    "confirms": 5,
+    "no_usable_gauge": 3,
+    "inconclusive": 4
+   },
+   "MX": {
+    "inconclusive": 1,
+    "confirms": 4,
+    "no_usable_gauge": 1
+   },
+   "CO": {
+    "no_usable_gauge": 5,
+    "confirms": 1
+   },
+   "CI": {
+    "no_usable_gauge": 1,
+    "confirms": 5
+   },
+   "AR": {
+    "no_usable_gauge": 5
+   },
+   "GR": {
+    "no_usable_gauge": 4
+   },
+   "CH": {
+    "no_usable_gauge": 3
+   },
+   "SW": {
+    "inconclusive": 2
+   },
+   "SP": {
+    "inconclusive": 1,
+    "confirms": 1
+   },
+   "LG": {
+    "confirms": 1,
+    "no_usable_gauge": 1
+   },
+   "MV": {
+    "no_usable_gauge": 2
+   },
+   "BC": {
+    "no_usable_gauge": 2
+   },
+   "PE": {
+    "no_usable_gauge": 2
+   },
+   "NO": {
+    "confirms": 1
+   },
+   "FI": {
+    "confirms": 1
+   },
+   "UK": {
+    "confirms": 1
+   },
+   "DA": {
+    "confirms": 1
+   },
+   "GI": {
+    "no_usable_gauge": 1
+   },
+   "RI": {
+    "no_usable_gauge": 1
+   },
+   "CY": {
+    "no_usable_gauge": 1
+   },
+   "KZ": {
+    "no_usable_gauge": 1
+   },
+   "IS": {
+    "no_usable_gauge": 1
+   },
+   "JA": {
+    "no_usable_gauge": 1
+   },
+   "SH": {
+    "no_usable_gauge": 1
+   },
+   "KE": {
+    "no_usable_gauge": 1
+   },
+   "BY": {
+    "no_usable_gauge": 1
+   }
+  },
+  "metar_confirmed_disagreeing_evidence": [
+   {
+    "station": "08181099999",
+    "name": "BARCELONA, SP",
+    "separate": "inconclusive",
+    "missed_separate": 0.2667,
+    "same_station": "contradicts",
+    "missed_same_station": 0.04
+   },
+   {
+    "station": "71078099999",
+    "name": "LYNN LAKE, CA",
+    "separate": "confirms",
+    "missed_separate": 0.807,
+    "same_station": "inconclusive",
+    "missed_same_station": 0.2
+   },
+   {
+    "station": "71142099999",
+    "name": "SWIFT CURRENT AIRPORT, CA",
+    "separate": "inconclusive",
+    "missed_separate": 0.4048,
+    "same_station": "contradicts",
+    "missed_same_station": 0.1724
+   },
+   {
+    "station": "71597099999",
+    "name": "GJOA HAVEN, CA",
+    "separate": "inconclusive",
+    "missed_separate": 0.5,
+    "same_station": "contradicts",
+    "missed_same_station": 0.1429
+   },
+   {
+    "station": "71691099999",
+    "name": "BAIE COMEAU, CA",
+    "separate": "inconclusive",
+    "missed_separate": 0.4066,
+    "same_station": "contradicts",
+    "missed_same_station": 0.1481
+   }
+  ],
+  "metar_confirmed_contradicted": [
+   {
+    "station": "72250812957",
+    "name": "PORT ISABEL CAMERON CO AIRPORT, TX US",
+    "gauge": "ghcn:N US1TXCMR127 LAGUNA VISTA 1.8 NW",
+    "kind": "separate",
+    "dist_km": 5.2,
+    "metar_share_lost": "0.422",
+    "gauge_wet_days": 40,
+    "gsod_missed_share": 0.05,
+    "gsod_total_ratio": 1.024,
+    "metar_robust_days": 84,
+    "of_those_gauge_ge0.1mm": 54
+   }
+  ],
+  "metar_confirmed_inconclusive": [
+   {
+    "station": "02520099999",
+    "name": "SATENAS, SW",
+    "gauge": "ghcn:E SWE00138508",
+    "kind": "same_station",
+    "dist_km": 1.1,
+    "gsod_missed_share": 0.4128,
+    "gsod_total_ratio": 0.819,
+    "same_station_record": "inconclusive"
+   },
+   {
+    "station": "02562099999",
+    "name": "MALMEN, SW",
+    "gauge": "ghcn:E SW000008525",
+    "kind": "same_station",
+    "dist_km": 0.5,
+    "gsod_missed_share": 0.4516,
+    "gsod_total_ratio": 0.778,
+    "same_station_record": "inconclusive"
+   },
+   {
+    "station": "08181099999",
+    "name": "BARCELONA, SP",
+    "gauge": "ghcn:E SPE00156171",
+    "kind": "separate",
+    "dist_km": 4.8,
+    "gsod_missed_share": 0.2667,
+    "gsod_total_ratio": 0.898,
+    "same_station_record": "contradicts"
+   },
+   {
+    "station": "71142099999",
+    "name": "SWIFT CURRENT AIRPORT, CA",
+    "gauge": "eccc 4028060",
+    "kind": "separate",
+    "dist_km": 5.1,
+    "gsod_missed_share": 0.4048,
+    "gsod_total_ratio": 0.774,
+    "same_station_record": "contradicts"
+   },
+   {
+    "station": "71584099999",
+    "name": "HAVRE ST PIERRE, CA",
+    "gauge": "eccc 7043019",
+    "kind": "same_station",
+    "dist_km": 1.9,
+    "gsod_missed_share": 0.2321,
+    "gsod_total_ratio": 0.946,
+    "same_station_record": "inconclusive"
+   },
+   {
+    "station": "71597099999",
+    "name": "GJOA HAVEN, CA",
+    "gauge": "eccc 2302340",
+    "kind": "separate",
+    "dist_km": 0.0,
+    "gsod_missed_share": 0.5,
+    "gsod_total_ratio": 0.862,
+    "same_station_record": "contradicts"
+   },
+   {
+    "station": "71691099999",
+    "name": "BAIE COMEAU, CA",
+    "gauge": "eccc 7040442",
+    "kind": "separate",
+    "dist_km": 0.0,
+    "gsod_missed_share": 0.4066,
+    "gsod_total_ratio": 1.19,
+    "same_station_record": "contradicts"
+   },
+   {
+    "station": "72252412972",
+    "name": "ROCKPORT ARANSAS CO AIRPORT, TX US",
+    "gauge": "ghcn:N US1TXAR0006",
+    "kind": "separate",
+    "dist_km": 1.6,
+    "gsod_missed_share": 0.2703,
+    "gsod_total_ratio": 0.507,
+    "same_station_record": ""
+   },
+   {
+    "station": "72551214989",
+    "name": "YORK, NE US",
+    "gauge": "ghcn:N US10york045",
+    "kind": "separate",
+    "dist_km": 3.1,
+    "gsod_missed_share": 0.2903,
+    "gsod_total_ratio": 0.944,
+    "same_station_record": ""
+   },
+   {
+    "station": "76382099999",
+    "name": "TORREON INTERNATIONAL, MX",
+    "gauge": "smn 05040",
+    "kind": "separate",
+    "dist_km": 5.8,
+    "gsod_missed_share": 0.5,
+    "gsod_total_ratio": 0.823,
+    "same_station_record": ""
+   }
+  ],
+  "not_confirmed_but_gauge_confirms": [
+   {
+    "station": "72062900216",
+    "name": "JACK BARSTOW AIRPORT, MI US",
+    "gauge": "ghcn:N US1MIMD0010",
+    "kind": "separate",
+    "dist_km": 4.1,
+    "metar_share_lost": "0.1933",
+    "metar_robust_days": 77,
+    "gsod_missed_share": 0.3188,
+    "gsod_total_ratio": 0.667
+   },
+   {
+    "station": "72203812897",
+    "name": "NAPLES MUNICIPAL AIRPORT, FL US",
+    "gauge": "ghcn:N US1FLCR0066",
+    "kind": "separate",
+    "dist_km": 4.1,
+    "metar_share_lost": "0.0",
+    "metar_robust_days": 20,
+    "gsod_missed_share": 0.3425,
+    "gsod_total_ratio": 0.518
+   },
+   {
+    "station": "72269393097",
+    "name": "ALAMOGORDO WHITE SANDS REGIONAL AIRPORT, NM US",
+    "gauge": "ghcn:N US1NMOT0100",
+    "kind": "separate",
+    "dist_km": 9.3,
+    "metar_share_lost": "0.2889",
+    "metar_robust_days": 43,
+    "gsod_missed_share": 0.3235,
+    "gsod_total_ratio": 0.508
+   },
+   {
+    "station": "76634099999",
+    "name": "TULANCINGO HGO., MX",
+    "gauge": "smn 13031",
+    "kind": "separate",
+    "dist_km": 4.3,
+    "metar_share_lost": "0.05",
+    "metar_robust_days": 20,
+    "gsod_missed_share": 0.5556,
+    "gsod_total_ratio": 0.541
+   },
+   {
+    "station": "76644099999",
+    "name": "LICENCIADO MANUEL CRESCENCIO REJON INT, MX",
+    "gauge": "smn 31044",
+    "kind": "separate",
+    "dist_km": 1.7,
+    "metar_share_lost": "0.2727",
+    "metar_robust_days": 62,
+    "gsod_missed_share": 0.3396,
+    "gsod_total_ratio": 0.662
+   },
+   {
+    "station": "76695099999",
+    "name": "INGENIERO ALBERTO ACUNA ONGAY INTERNATIONAL, MX",
+    "gauge": "smn 04038",
+    "kind": "separate",
+    "dist_km": 4.3,
+    "metar_share_lost": "0.2564",
+    "metar_robust_days": 73,
+    "gsod_missed_share": 0.48,
+    "gsod_total_ratio": 0.424
+   },
+   {
+    "station": "80211099999",
+    "name": "EL EDEN, CO",
+    "gauge": "ideam 0026125061",
+    "kind": "separate",
+    "dist_km": 0.2,
+    "metar_share_lost": "0.2826",
+    "metar_robust_days": 124,
+    "gsod_missed_share": 0.6309,
+    "gsod_total_ratio": 0.428
+   },
+   {
+    "station": "85585099999",
+    "name": "JUAN FERNANDEZ, CI",
+    "gauge": "dmc 330031",
+    "kind": "same_station",
+    "dist_km": 0.0,
+    "metar_share_lost": "0.2083",
+    "metar_robust_days": 24,
+    "gsod_missed_share": 0.5,
+    "gsod_total_ratio": 0.28
+   },
+   {
+    "station": "85586099999",
+    "name": "SANTO DOMINGO, CI",
+    "gauge": "dmc 330030",
+    "kind": "same_station",
+    "dist_km": 0.0,
+    "metar_share_lost": "0.2308",
+    "metar_robust_days": 13,
+    "gsod_missed_share": 0.5333,
+    "gsod_total_ratio": 0.218
+   },
+   {
+    "station": "85672099999",
+    "name": "GENERAL BERNARDO O HIGGINS, CI",
+    "gauge": "dmc 360011",
+    "kind": "same_station",
+    "dist_km": 0.0,
+    "metar_share_lost": "0.1905",
+    "metar_robust_days": 63,
+    "gsod_missed_share": 0.4583,
+    "gsod_total_ratio": 0.222
+   },
+   {
+    "station": "85968099999",
+    "name": "PUERTO WILLIAMS, CI",
+    "gauge": "dmc 550001",
+    "kind": "same_station",
+    "dist_km": 0.0,
+    "metar_share_lost": "0.1875",
+    "metar_robust_days": 16,
+    "gsod_missed_share": 0.5536,
+    "gsod_total_ratio": 0.236
+   },
+   {
+    "station": "91182022521",
+    "name": "HONOLULU INTERNATIONAL AIRPORT, HI US",
+    "gauge": "ghcn:7 USC00516395",
+    "kind": "separate",
+    "dist_km": 5.7,
+    "metar_share_lost": "0.1684",
+    "metar_robust_days": 81,
+    "gsod_missed_share": 0.3846,
+    "gsod_total_ratio": 0.484
+   }
+  ],
+  "confirmed_by_gauge": {
+   "stations": 36,
+   "median_gsod_missed_share": 0.624,
+   "median_ghcn_missed_share": 0.614,
+   "with_ghcn_values": 28,
+   "ghcn_also_ge30": 24,
+   "median_gsod_total_ratio": 0.242,
+   "median_gsod_wet_day_ratio": 0.315,
+   "onset_years": {
+    "2017": 1,
+    "2019": 1,
+    "2020": 1,
+    "2021": 5,
+    "2022": 9,
+    "2023": 7,
+    "<=2016": 6,
+    "<=2018": 2,
+    "<=2022": 2,
+    "<=2023": 2
+   }
+  },
+  "negative_us_asos_reference": {
+   "stations_with_gauge": 18,
+   "median_gsod_missed_share": 0.043,
+   "max_gsod_missed_share": 0.3846,
+   "median_gsod_total_ratio": 0.977,
+   "median_gsod_wet_day_ratio": 1.046
+  },
+  "not_confirmed_flagged_or_control_reference": {
+   "stations_with_gauge": 50,
+   "median_gsod_missed_share": 0.163,
+   "max_gsod_missed_share": 0.6346,
+   "median_gsod_total_ratio": 0.904,
+   "median_gsod_wet_day_ratio": 0.931
+  },
+  "negative_control_all_pairs_separate": {
+   "pairs": 50,
+   "ge30": 3,
+   "ge20": 4,
+   "median": 0.045,
+   "max": 0.5707
+  },
+  "negative_control_all_pairs_same_station": {
+   "pairs": 0,
+   "ge30": 0,
+   "ge20": 0,
+   "median": "",
+   "max": ""
+  }
+ }
+}

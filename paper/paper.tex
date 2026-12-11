@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{fancyhdr}
+\newcommand{\preprintnote}{\footnotesize Non-peer-reviewed preprint submitted to EarthArXiv}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\preprintnote}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Rain days that GSOD and GHCN-Daily record as zero:\\ prevalence, validation against independent gauges,\\ and the role of BUFR-encoded SYNOP reports}
+\author{Marcos Elías Gómez Osorio\\
+\small Investigador independiente, Barranquilla, Colombia\\
+\small Ingeniería de Sistemas\\
+\small \texttt{marcoseliasgom@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Global Surface Summary of the Day (GSOD) holds open daily precipitation records for about 7,000 stations a year, and GHCN-Daily takes from it the values of stations that have no other source. This study tests every GSOD station with 300 or more daily records in 2019, 2023 and 2024 against the station's own hourly reports, counting the days on which the station reports rain at two or more clock hours (or moderate or heavy rain) and GSOD has no wet value on that day or the next. The share of tested stations that lose 30\,\% or more of those rain days rose from 3.2\,\% (167 of 5,233; 95\,\% interval 2.7--3.7) in 2019 to 5.3\,\% in 2023 and 6.4\,\% (333 of 5,201; 5.8--7.1) in 2024, and outside the US from 2.4\,\% to 6.2\,\%, while a control of US stations with hourly automatic gauges stayed at 1.4--1.7\,\%. Stations whose precipitation record disappears altogether, as at most Swedish stations after 2019, are not counted. Where an independent gauge or national record exists within 10\,km, it confirms the loss at 36 of 47 checked stations and contradicts it at one; at the 36, GSOD holds a median of 24\,\% of the gauge's annual total. GHCN-Daily shows the same loss at 70--81\,\% of the affected stations for which it has values: it keeps as valid zeros the GSOD zeros derived from a single 24-hour group, and its US airport values come from the same hourly reports. The raw hourly records point to three mechanisms. SYNOP records that NOAA's Integrated Surface Database (ISD) decodes from BUFR carry 6 usable precipitation amounts per 100 records, against 59 for alphanumeric reports, so stations lose their rain when their alphanumeric SYNOP stops arriving; a change dated between April and September 2022, seen across countries at once, left most BUFR-derived amounts without an accumulation period; and some stations transmit zero or contradictory amounts. From 2019 to 2024 the affected stations outside the US rose from 91 to 234, and those whose lost days are mainly BUFR-derived records without a usable amount from 6 to 113. A per-station-year mask of 37,407 rows is released so that users can exclude affected years.
+\end{abstract}
+
+\section{Introduction}
+
+In GSOD, the international airport of Barranquilla, Colombia (station 80028099999), recorded 496, 1,153, 1,021 and 523\,mm of rain in 2016--2019, and 0, 0, 0, 17 and 0\,mm in 2020--2024 (Figure~\ref{fig:examples}a). The station did not stop reporting: in 2023 GSOD holds 297 zeros flagged as coming from one 24-hour report and one wet day, while the hourly reports of the same airport describe rain on 82 days. A telemetered gauge of the national service (IDEAM) at the airport recorded 1\,mm or more on 163 days of 2023, and GSOD is wet on none of them; the gauge's raw amounts are not credible (4,148\,mm in 344 days), so only its wet or dry state is used. A user who downloads the station from GSOD, or from GHCN-Daily (which takes its values from GSOD and shows 49 zeros on those rain days), sees a desert.
+
+Such a record is easy to discard when the total is zero. It is not easy when the station keeps half of its rain. Samos, Greece, held 375--680\,mm a year in 2016--2021 and 1, 48 and 8\,mm in 2022--2024; in 2023 its GHCN-Daily record holds 351 valid zeros. Ørland, Norway, lost 66--89\,\% of its robust rain days in GSOD in 2021--2023 while the Norwegian national record of the same station, available through ECA\&D, holds 999--1,107\,mm a year (Figure~\ref{fig:examples}c). A study of rainfall trends, of crop or health outcomes, or of satellite precipitation that uses these stations reads a measurement failure as drought.
+
+The problem is partly known. The GHCN-Daily documentation warns that values from GSOD ``may differ significantly from `true' daily data, particularly for precipitation (i.e., use with caution)'' \citep{ghcnreadme}, and \citet{menne2012} note that these values ``tend to be incomplete.'' CHIRPS ranks GSOD last among its station sources because ``the automated GSOD and GTS systems are known to exhibit problems associated with missing data marked as zero'' and screens zeros on days when its satellite estimate is above normal \citep{funk2015}. MSWEP V3 keeps a GSOD gauge only when no other source has a gauge within 2\,km, and removes gauges with long runs of zeros, too few dry days or implausible climatologies \citep{wang2026mswep}. These rules remove a station that reports zero all year. They keep a station that loses half of its rain days, which is the common case here. Targeted searches (Section~\ref{sec:lit}) found no study that measures how often GSOD records a rain day as zero against a co-located reference, follows the error into GHCN-Daily, or ties it to the migration of SYNOP reports from alphanumeric code to BUFR.
+
+This paper makes four contributions. (i) It measures, for every testable GSOD station in 2019, 2023 and 2024, the share of rain days reported in the station's own hourly reports that GSOD records as zero or missing, with a threshold calibrated on US stations that have hourly automatic gauges. (ii) It checks the result against independent gauges and national records in Canada, Chile, Mexico, Colombia, the United States and northern Europe. (iii) It locates the loss in the hourly records: alphanumeric against BUFR-derived SYNOP, a dated change in BUFR-derived amounts in 2022, and zeros sent by the stations, with an independent archive of the same reports as a check. (iv) It releases a mask that flags each station-year. The central result is that between 2019 and 2024 the share of tested GSOD stations that lose 30\,\% or more of their rain days doubled; that by 2024 the largest part of the loss outside the US, and since 2019 the fastest-growing part, is associated with rain amounts carried in BUFR-encoded SYNOP reports that do not reach GSOD in usable form from the Global Telecommunication System (GTS); and that GHCN-Daily inherits most of the loss as valid zeros.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/station_examples.pdf}
+\caption{Annual precipitation totals in GSOD at four stations, 2016--2024. (a) Barranquilla and (b) Samos have no independent daily series for the whole period; for Barranquilla an IDEAM gauge at the airport (raw telemetry) records 1\,mm or more on 163 days of 2023, none of them wet in GSOD. (c) Ørland: GSOD against the same station's national record (MET Norway, through ECA\&D, series NOE00109604), both summed over the days of the national record. (d) Llano Municipal Airport, Texas: GSOD against a COOP gauge 4.6\,km away (USC00415272), summed over the gauge's days; GSOD is also low before 2021 at this station. Data: \texttt{results/rain/step1/station\_onset.csv}, \texttt{results/rain/step2/gauge\_pairs.csv}; script \texttt{paper/figs/station\_examples.py}.}
+\label{fig:examples}
+\end{figure}
+
+\section{Data}
+\label{sec:data}
+
+\paragraph{GSOD.} GSOD gives daily summaries per UTC day (``0000Z - 2359Z'') computed from the hourly and synoptic reports held in ISD \citep{gsod,gsodreadme}. Its precipitation field ``will usually not end with the midnight observation (i.e. may include latter part of previous day),'' and ``\,`0' indicates no measurable precipitation (includes a trace).'' A flag gives the source of each daily value: A to F for sums of 6- or 12-hour amounts, G for ``1 report of 24-hour precipitation amount,'' H when the ``Station reported `0' as the amount for the day (eg, from 6-hour reports), but also reported at least one occurrence of precipitation in hourly observations,'' and I when the station ``did not report any precipitation data for the day and did not report any occurrences of precipitation in its hourly observations.'' The files for 2016--2024 were used. All files in this study were read between 8 and 10 December 2026; NOAA revises these archives, so later copies may differ.
+
+\paragraph{GHCN-Daily.} GHCN-Daily merges many sources and takes, for each day, the value of the highest-priority source \citep{ghcnd,menne2012}. GSOD is source S, last in the priority list \citep{ghcnreadme}; US airports enter mainly through source W (ASOS summaries from ISD). \citet{menne2012} describe the GSOD path: daily totals ``are used if they can be summed from two 12-h or four 6-h subtotals (as provided in standard SYNOP code groups)'', and summaries from this source ``may differ significantly from climate summaries with 24-h periods ending at local midnight [\ldots], particularly in the case of precipitation.''
+
+\paragraph{ISD hourly records.} The hourly files of each station were read from NOAA's public buckets (CSV files for the station sample, compact files for the global scan; the two readers agree on 14,116 of 14,117 station-days). The liquid-precipitation group AA carries a period in hours (``99 = Missing''), a depth in millimetres and a condition code (``2 = Trace'') \citep{isdformat}. Present weather comes from the SYNOP and METAR groups. The remark section distinguishes SYNOP records that keep the alphanumeric report text from records that carry the remark \texttt{SYN004BUFR}; the ISD format document lists the remark type ``SYN = Synoptic Remarks'' but does not mention BUFR, so the meaning of \texttt{SYN004BUFR} (a SYNOP record decoded from BUFR) is an inference from the content of those records (Section~\ref{sec:cause}).
+
+\paragraph{Independent gauges.} Daily records that do not pass through GSOD were taken from Environment and Climate Change Canada \citep{eccc}, the Dirección Meteorológica de Chile \citep{dmc}, Mexico's national climatological database \citep{smn}, IDEAM telemetry for Colombia \citep{ideam}, ECA\&D non-blended series \citep{ecad,kleintank2002}, and GHCN-Daily series from sources other than S and W (US COOP, CoCoRaHS and the US Climate Reference Network; ECA\&D in Europe). ECA\&D series for Greece whose provider is ``GSOD'' equal GSOD to the millimetre and were dropped.
+
+\paragraph{Ogimet.} Ogimet archives the SYNOP reports exchanged on the GTS and serves them as report text \citep{ogimet}. It was used for 16 station-months as a record of what the stations sent.
+
+\section{Method}
+\label{sec:method}
+
+\paragraph{Reference rain day.} A \emph{robust rain day} is a UTC day on which the station's hourly reports describe rain or drizzle at the station (WMO present-weather codes 50--69, 80--84, 91, 92, 95--97 and 99, their automatic-station equivalents, and METAR DZ or RA not in the vicinity) in at least two different clock hours, or once with a code for moderate or heavy rain (WMO 63--65, 81, 82, 92, 97 and 99, or METAR heavy rain). Showers in sight, thunder without rain and past-weather codes do not count. The reference rarely reports rain that a gauge does not see: on robust rain days an independent gauge within 10\,km records 0.1\,mm or more on the day, the day before or the day after in 93\,\% of cases at the confirmed stations (3,172 of 3,407) and in 95\,\% at the US controls (1,597 of 1,685). The three-day window makes this a lenient check at wet sites.
+
+\paragraph{Loss share.} For a station-year, the loss share is the fraction of robust rain days with no wet GSOD value on that day or the next. The one-day tolerance is needed because GSOD often credits a total to the following UTC day: at 20 large US airports the same-day share has median 31\,\% and reaches 30\,\% at 11 of them, the tolerant share has median 5\,\% and maximum 17\,\%, and at 19 of the 20 GSOD's wet days match the reported rain best one day later. For GHCN-Daily, whose US sources use local days, the window is the day before, the day and the day after.
+
+\paragraph{Testable stations and threshold.} A station-year is tested when GSOD has a precipitation record (100 or more days with a wet value or a zero flagged A to G) and 20 or more robust rain days. It is \emph{affected} when the loss share is 30\,\% or more. In a control of 887--927 US stations with a WBAN number and 7,000 or more hourly precipitation groups a year, the loss share has median 5\,\%, 95th percentile 20\,\% and 99th percentile 37--41\,\%, so 30\,\% sits near the 98.5th percentile. The control includes real failures confirmed by gauges (Section~\ref{sec:gauges}), so its rate is an upper bound on the false-alarm rate. Intervals for proportions are 95\,\% Wilson intervals.
+
+\paragraph{Gauge validation.} For the 228 stations of a first sample (103 stations flagged by a 2023 indicator, 104 matched controls from the same countries (one for each flagged station, Barranquilla included), 20 large US airports and Barranquilla), gauges within 10\,km were usable with 250 or more days of record and 15 or more days with 1\,mm or more. A gauge wet day has 1\,mm or more. Because national records use local or morning-to-morning days, the day offset ($-1$, 0 or $+1$) that captures most wet days is chosen per station-year. The gauge \emph{confirms} the loss when 30\,\% or more of its wet days have no wet GSOD value and GSOD's total on the same days is under 75\,\% of the gauge's; it \emph{contradicts} it when under 20\,\% are missed and the total reaches 75\,\%; otherwise the result is inconclusive. A separate instrument is preferred to the national record of the same station when both exist.
+
+\paragraph{Record classes and causes.} Every hourly record of the scanned station-years was classified as METAR, alphanumeric SYNOP (report text in the remark) or BUFR-derived SYNOP (remark \texttt{SYN004BUFR}), and its additional-data groups were counted. For each lost rain day a rule assigns the main reason from the amount groups of the day and the next: a 24-hour zero contradicted by a positive 1--12-hour amount inside the same 24 hours; positive amounts only in BUFR-derived records; positive amounts present but unused; only zero amounts; or no amount at all, split by whether the SYNOP records are BUFR-derived, alphanumeric or absent. These rules are grouped into five classes (Table~\ref{tab:causes}). They describe the records; they are not a reimplementation of GSOD's code.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Prevalence}
+\label{sec:prev}
+
+In 2023 there are 10,286 GSOD stations with 300 or more daily records. 3,290 have no precipitation record, 1,967 have one but fewer than 20 robust rain days, and 5,029 are tested (5,233 in 2019 and 5,201 in 2024). Table~\ref{tab:prev} and Figure~\ref{fig:prev} give the share affected.
+
+\begin{table}[t]
+\centering
+\small
+\caption{GSOD stations that lose 30\,\% or more of their robust rain days. Brackets: 95\,\% Wilson intervals. Source: \texttt{results/rain/step2/prevalence.csv}, \texttt{summary.json}.}
+\label{tab:prev}
+\begin{tabular}{lrrr}
+\toprule
+ & 2019 & 2023 & 2024 \\
+\midrule
+Tested stations & 5,233 & 5,029 & 5,201 \\
+Loss $\geq$ 30\,\% & 167, 3.2\,\% [2.7--3.7] & 268, 5.3\,\% [4.7--6.0] & 333, 6.4\,\% [5.8--7.1] \\
+Loss $\geq$ 50\,\% & 49, 0.9\,\% & 103, 2.0\,\% & 128, 2.5\,\% \\
+Loss $\geq$ 80\,\% & 8, 0.2\,\% & 21, 0.4\,\% & 24, 0.5\,\% \\
+Outside the US, $\geq$ 30\,\% & 91 of 3,786, 2.4\,\% & 195 of 3,609, 5.4\,\% & 234 of 3,791, 6.2\,\% \\
+US automatic-gauge control, $\geq$ 30\,\% & 16 of 921, 1.7\,\% & 13 of 927, 1.4\,\% & 13 of 887, 1.5\,\% \\
+Latitude 60--90$^\circ$, $\geq$ 30\,\% & 6.2\,\% & 11.3\,\% & 18.3\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/prevalence_by_year.pdf}
+\caption{Share of tested GSOD stations whose loss share is 30\,\% or more, with 95\,\% Wilson intervals; outside the US, all tested stations, and the US automatic-gauge control. Only 2019, 2023 and 2024 were scanned for all stations. Source: \texttt{results/rain/step2/prevalence.csv}.}
+\label{fig:prev}
+\end{figure}
+
+Outside the US the rate in 2019 (2.4\,\%) is close to the control's (1.7\,\%); in 2023 and 2024 it is about four times the control's, and the control does not move. The control stations report hourly gauge amounts, which most stations outside the US do not, so the control calibrates the threshold but is not a like-for-like baseline; the rise outside the US from 2.4\,\% to 6.2\,\% does not depend on it. US stations outside the control (no WBAN number, or fewer than 7,000 hourly precipitation groups) are affected at 11.4\,\%, 12.2\,\% and 16.4\,\%, and 13 of the 15 US gauge confirmations of Section~\ref{sec:gauges} belong to this group. The loss comes in national blocks that switch on and off. In 2023: Latvia 25 of 25 tested stations, Colombia 12 of 23, Sweden 8 of 12, Chile 7 of 14, Lithuania 7 of 16, Norway 6 of 10, Mexico 8 of 36, Canada 30 of 162, Argentina 13 of 81. In 2024: Finland 33 of 38 (0 of 37 in 2019 and 1 of 36 in 2023), Colombia 16 of 24, Chile 8 of 12, Argentina 39 of 79, Canada 29 of 162, Austria 13 of 82. Large networks are almost clean: China 3 of 287 and Russia 10 of 493 in 2023 (Figure~\ref{fig:map}). Across the three years, 600 of the 6,220 stations tested at least once are affected in at least one year. In 2023, 140 of the 268 affected stations lose their rain days mostly as zeros, which a user cannot see, and 128 mostly as missing values.
+
+The size of the rate depends on how complete a record must be to enter the pool. Requiring 200 valid days instead of 100 gives 2.3\,\%, 3.9\,\% and 4.3\,\%, and requiring 300 gives 1.6\,\%, 2.5\,\% and 2.0\,\%; the rise from 2019 to 2023 holds under each rule. The rate also moves with stations that enter and leave the pool: the Latvian stations have a precipitation record only in 2023, and without them the 2023 rate is 4.9\,\% (243 of 5,004). Stations that lose their precipitation record altogether leave the pool and are not counted as affected: Sweden had 138 tested stations in 2019, 12 in 2023 and 5 in 2024, and 189 stations with 300 or more daily records in 2019 against 45 in 2023; Norway had 46 tested stations in 2019 and 10 in 2023. Table~\ref{tab:became} follows such stations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/map_affected_2023.pdf}
+\caption{Tested GSOD stations in 2023. Coloured by the loss share: stations that lose 30\,\% or more (268). Grey: tested, below 30\,\% (4,761). Stations without a precipitation record or with fewer than 20 robust rain days are not drawn. Source: \texttt{results/rain/step2/scan\_station\_year.csv}.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Independent gauges}
+\label{sec:gauges}
+
+The METAR reference comes from the same hourly reports from which GSOD is built, so the loss needs a second instrument. Of the 97 stations that the reference flagged in 2023 in the first sample (Barranquilla excluded), 47 have a usable gauge or national record within 10\,km (Table~\ref{tab:gauges}). It confirms the loss at 36, contradicts it at 1 and is inconclusive at 10. Of the 36, 27 rest on a separate gauge and 9 on the national record of the same station. At the 36 stations the gauge's wet days missed by GSOD have median 62\,\% (quartiles 51 and 81\,\%), GSOD's total is 24\,\% of the gauge's (11 and 40\,\%), and GSOD's days with 1\,mm or more are 32\,\% of the gauge's (18 and 43\,\%). The median gauge has 796\,mm and 74 wet days; GSOD has 191\,mm and 24.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Validation against independent gauges and national records within 10\,km, 2023. ``Not flagged'': sample stations (flagged by the 2023 indicator or matched controls) that lose under 30\,\% on the METAR test. Source: \texttt{results/rain/step2/gauge\_validation.csv}.}
+\label{tab:gauges}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Stations & Confirmed & Inconclusive & Contradicted & No usable gauge \\
+\midrule
+Flagged by the METAR test & 97 & 36 & 10 & 1 & 50 \\
+Positive control (Barranquilla) & 1 & 1 & 0 & 0 & 0 \\
+Not flagged by the METAR test & 110 & 11 & 10 & 29 & 60 \\
+Large US airports & 20 & 1 & 2 & 15 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The one contradiction, Port Isabel (Texas), has a CoCoRaHS gauge 5.2\,km away whose total GSOD matches (102\,\%); only 54 of its 84 robust METAR rain days have any rain in the gauge, which points to a present-weather sensor that reports rain too often (an inference). Barcelona is probably a false alarm of the weaker kind: the AEMET record of the airport matches GSOD (4\,\% of wet days missed, 99\,\% of the total). Syros and Karpathos have no independent record, and their GSOD totals are not low for the Aegean. At Lynn Lake (Manitoba) a separate gauge confirms the loss (GSOD 45 of 306\,mm) while the airport's own national record agrees with GSOD, so a same-station check alone would have missed it. Among the large US airports, Honolulu is a false confirmation: its usable gauges lie 5.7--8.6\,km away on a steep rainfall gradient.
+
+The reference also undercounts. Eleven sample stations that it did not flag are confirmed by a gauge, five of them with only 13--24 robust rain days. In Chile, GSOD's total as a share of the Dirección Meteorológica de Chile record at ten airports has median 99, 100 and 96\,\% in 2019--2021 and 51, 24 and 30\,\% in 2022--2024, under 65\,\% at every airport, including four that the METAR test did not flag (Figure~\ref{fig:chile}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/chile_gsod_vs_dmc_totals.pdf}
+\caption{GSOD annual total as a share of the national record (Dirección Meteorológica de Chile) on the same days, ten Chilean airports (grey) and their median (orange), 2016--2024. Source: \texttt{results/rain/step2/gauge\_pairs.csv}.}
+\label{fig:chile}
+\end{figure}
+
+\subsection{From GSOD to GHCN-Daily, and the effect on common statistics}
+\label{sec:ghcn}
+
+For 73 stations of the sample whose 2023 GHCN-Daily values all come from source S, Table~\ref{tab:handover} follows each GSOD day into GHCN-Daily. GHCN-Daily drops the GSOD zeros flagged H and I and the partial sums, and keeps the zeros flagged G, D and F as ordinary zeros with no quality flag. Flag H does not protect the user, because GSOD assigns G and not H whenever a 24-hour group of zero exists: Samos on 11 January 2023 has rain in 13 different hours, GSOD \texttt{0.00 G}, and GHCN-Daily 0 from source S with no flag. On days with reported rain in at least one hour at the 103 flagged stations, 42\,\% of GSOD values are G zeros, 4\,\% H zeros and 23\,\% missing.
+
+\begin{table}[t]
+\centering
+\small
+\caption{What GHCN-Daily does with GSOD values, 73 stations whose 2023 values all come from source S. Source: \texttt{results/rain/step1/summary.json}, key \texttt{ghcn\_outcome\_by\_gsod\_value\_2023\_source\_S\_stations}.}
+\label{tab:handover}
+\begin{tabular}{lrl}
+\toprule
+GSOD value and flag & Days & In GHCN-Daily \\
+\midrule
+0.00, flag G (one 24-hour report) & 11,926 & 11,924 valid zeros, 2 quality-flagged \\
+0.00, flag D or F (four 6-hour or two 12-hour) & 870 & all valid zeros \\
+0.00, flags A, B, C, E (partial coverage) & 2,928 & all absent \\
+0.00, flag H & 551 & all absent \\
+0.00, flag I & 3,576 & all absent \\
+Wet & 4,929 & 4,168 wet, 743 absent, 18 quality-flagged \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the affected stations of the global scan that have GHCN-Daily values in the same year, the loss share is 30\,\% or more in GHCN-Daily too at 66 of 81 (2019), 109 of 139 (2023) and 90 of 129 (2024). By the main source of the 2023 values, the loss reaches GHCN-Daily at 63 of 72 stations fed by source S, 34 of 37 fed by source W, and 12 of 30 fed by a national or other source. A national or other main source protects GHCN-Daily only in part: the loss reaches it at 12 of 30 such stations in 2023 (12 of 29 in 2024, 18 of 23 in 2019). Among the gauge-confirmed stations, the four fed by ECA\&D (Ørland, Kankaanpää, Lerwick and Lanzarote) are unaffected in GHCN-Daily.
+
+The loss changes the statistics users compute. Against the independent gauges, the annual total at the 36 confirmed stations is 24\,\% of the gauge's (Section~\ref{sec:gauges}). Within a station, 111 stations are affected in one of the three scanned years and lose under 15\,\% in the other two; in the affected year GSOD's annual total is 59\,\% of the median of the two clean years (quartiles 45 and 71\,\%) and its count of wet days 64\,\% (54 and 71\,\%), while the number of robust rain days is unchanged (98\,\%; 90 and 110\,\%). The drop is therefore not a dry year.
+
+\subsection{Where the rain is lost}
+\label{sec:cause}
+
+\paragraph{BUFR-derived SYNOP records rarely carry a usable amount.} For the 85 stations of the sample followed over 2016--2024 (764 station-years), Table~\ref{tab:census} compares the record classes. ISD labels both kinds of SYNOP record FM-12, with the same data-source flag and quality-control process; only the remark separates them. Alphanumeric SYNOP records carry 59 usable precipitation amounts per 100 records and BUFR-derived ones 6 (4.5 with a known accumulation period). Of the 257,258 amount groups in BUFR-derived records, 86\,\% have the depth missing and 2\,\% are zeros; in alphanumeric records 16\,\% are missing and 66\,\% are zeros. A BUFR-derived record almost never states that no rain fell.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Content of ISD hourly records by class, 85 stations, 2016--2024. Usable amounts: AA groups with a depth and no error flag, per 100 records (a record can hold up to four; the period may be unknown). Present and past weather: share of records with the field. Source: \texttt{results/rain/step3/summary.json}, key \texttt{record\_census\_followed\_stations}.}
+\label{tab:census}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Record class & Records & Usable amounts & Present weather & Past weather \\
+\midrule
+Alphanumeric SYNOP (report text) & 1,202,600 & 59 & 37\,\% & 32\,\% \\
+BUFR-derived SYNOP (\texttt{SYN004BUFR}) & 562,131 & 6.4 & 28\,\% & 63\,\% \\
+METAR and SPECI (FM-15, FM-16) & 8,155,144 & 16 & 19\,\% & 0\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{When the alphanumeric reports stop, the rain stops.} At the 38 tested Finnish stations, alphanumeric SYNOP records fall from 26,210 in August 2024 to 4,558 in September and 743 in November, while BUFR-derived records rise from 561 to 22,370 and 25,504; the robust rain days lost in GSOD go from 6\,\% (27 of 449) to 84\,\% (375 of 449) and 91\,\% (421 of 465). In December the alphanumeric reports return (24,081 records) and the loss falls to 25\,\%. The same step appears elsewhere: at 36 Norwegian stations the alphanumeric records fall from 16,511 in August 2020 to 128 in September and the loss rises from 10\,\% to 51\,\%; at 79 Argentine stations they fall from 46,306 in January to 14,472 in July 2024 and the loss rises from 14\,\% to 48\,\%. At 10 Colombian stations no SYNOP of either kind arrives from October 2020 and the loss goes from 13\,\% to 100\,\%. Figure~\ref{fig:onset} shows the monthly records at three stations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/onset_examples.pdf}
+\caption{Three stations, monthly, 2016--2024. Top: SYNOP records per month in ISD, alphanumeric and BUFR-derived. Middle: days per month on which a 24-hour zero group is contradicted by a positive 1--12-hour amount within the same 24 hours. Bottom: share of robust rain days with no wet GSOD value, pooled by quarter (quarters with fewer than 5 such days omitted). Source: \texttt{results/rain/step3/station\_month\_census.csv}.}
+\label{fig:onset}
+\end{figure}
+
+\paragraph{The stations sent the amounts.} Ogimet's copy of the GTS traffic shows whether a lost amount was transmitted (Table~\ref{tab:ogimet}). At Ørland in October 2021 and Såtenäs in October 2023, Ogimet holds 744 and 742 reports with amounts on 26 and 12 days of 1\,mm or more; ISD has a positive amount on 6 and 2 of those days, and GSOD is wet on 6 and 0. At Helsinki-Vantaa in October 2024 and Comodoro Rivadavia in August 2024, ISD has a positive amount on every such day (7 of 7, 6 of 6) and GSOD is wet on none. In these four station-months the reports left the station with their amounts. At Helsinki-Vantaa and Comodoro Rivadavia ISD holds the amounts and GSOD does not use them; at Ørland and Såtenäs most reports are missing from ISD, and these data cannot tell a GTS route that does not reach NOAA from a loss in NOAA's ingestion.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Ogimet against ISD and GSOD, selected station-months. Days: Ogimet days with 1\,mm or more. Source: \texttt{results/rain/step3/ogimet\_summary.csv}.}
+\label{tab:ogimet}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrl}
+\toprule
+Station, month & ISD alph./BUFR & Days & ISD $>0$ & GSOD wet & Reading \\
+\midrule
+Ørland, Oct 2019 & 681 / 51 & 22 & 22 & 22 & baseline \\
+Ørland, Oct 2021 & 0 / 66 & 26 & 6 & 6 & sent, not in ISD \\
+Såtenäs, Oct 2022 & 321 / 105 & 9 & 9 & 9 & baseline \\
+Såtenäs, Oct 2023 & 0 / 3 & 12 & 2 & 0 & sent, not in ISD \\
+Helsinki-Vantaa, Jul 2024 & 709 / 23 & 12 & 12 & 11 & baseline \\
+Helsinki-Vantaa, Oct 2024 & 3 / 741 & 7 & 7 & 0 & in ISD, period lost \\
+Comodoro Rivadavia, Aug 2023 & 664 / 69 & 5 & 5 & 5 & baseline \\
+Comodoro Rivadavia, Aug 2024 & 41 / 689 & 6 & 6 & 0 & in ISD, period lost \\
+Punta Arenas, May 2023 & 243 / 224 & 9 & 9 & 4 & 24-h zero in the text \\
+Pereira, Mar 2023 & 140 / 41 & 0 & 0 & 0 & no amount in the text \\
+Kankaanpää, Jul 2024 & 236 / 234 & 0 & 0 & 0 & no amount in the text \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{BUFR-derived amounts lose their period in 2022.} Until March 2022, BUFR-derived records at the 85 followed stations held 12,591 positive 6- or 24-hour amounts and a single positive amount whose period was missing (ISD period code 99), in 362,669 records. The first amounts without a period appear in April 2022 (65). In May and June 2022 there are almost no BUFR-derived records in ISD at all: the stations scanned for 2022 have 109,899 in April, 0 in May, 644 in June and 110,141 in September. From September 2022 to December 2024 the 85 stations have 10,306 positive amounts without a period and 1,469 with a 6- or 24-hour period, in 194,253 records. In the two station-months checked (Helsinki-Vantaa, October 2024; Comodoro Rivadavia, August 2024), GSOD uses none of the amounts without a period. The change appears in the scanned countries at once, after a two-month gap in all BUFR-derived records, which places it in NOAA's ingestion rather than at the senders (an inference; no notice of it was found). It reaches only stations whose amounts arrive by BUFR, so it appears by country. It is not fatal alone: 68 Romanian stations receive 95\,\% or more of their SYNOP as BUFR-derived records in 2023, 69\,\% of their amounts have no period, and none is affected, presumably because enough dated amounts remain (an inference). Of 284 station onsets dated in the scanned years, 70 fall between July and November 2022 (onsets in 2020--2022 can be dated only in the 18 countries scanned for those years), in Austria (33), Brazil (12), Canada (9), Russia (7), Colombia (5) and two other countries.
+
+\paragraph{Zeros and contradictions in what stations send.} Some losses are upstream of NOAA. From June 2022 the alphanumeric reports of Punta Arenas carry a 24-hour group of zero or trace at 18 and 21 UTC on up to 11 days a month while the 6-hour groups inside the same 24 hours are positive; on 21 July 2022 the 12 UTC report has \texttt{60011} (1\,mm in 6 hours), the 18 UTC report \texttt{333 70000}, and GSOD \texttt{0.00 G}. In Colombia in 2023 the remaining alphanumeric reports carry \texttt{6///1} or \texttt{60001} on rain days. Barranquilla's SYNOP reports carry 3- and 6-hour groups that are all zero (0 of 2,608 and 0 of 983 above zero). At Kankaanpää in July 2024 Ogimet's text has no amount on 14 rain days. Ogimet shows the same text as ISD, which rules out NOAA's decoding for these reports; it does not distinguish the national encoder from a relay that rewrites BUFR reports as alphanumeric text, and such relays exist \citep{ecmwfavailability}.
+
+\paragraph{How much each mechanism explains.} Table~\ref{tab:causes} assigns each affected station outside the US to the class that holds most of its lost days. From 2019 to 2024 the affected stations rise by 143 and the BUFR class by 107. In 2023 the rise is spread across classes: Latvia's 25 stations, which send hourly reports with 1-hour amounts only, fall in ``amounts present, not used.'' The class ``zeros in the alphanumeric reports'' also describes a light shower at a healthy station; it holds 46--49\,\% of the few lost days at clean stations in every year.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Main class of lost days at affected stations outside the US. 2022: only the 18 countries with five or more affected station-years in 2019, 2023 and 2024 were scanned, and in them only stations tested in one of those years. Source: \texttt{results/rain/step3/summary.json}, key \texttt{main\_cause\_of\_affected\_non\_us}.}
+\label{tab:causes}
+\begin{tabularx}{\linewidth}{lrYYYYY}
+\toprule
+Year & Affected & BUFR-derived records without a usable amount & No SYNOP, or SYNOP without amounts & Zeros in the alphanumeric reports & 24-hour zero contradicted & Amounts present, not used \\
+\midrule
+2019 & 91 & 6 & 34 & 38 & 5 & 8 \\
+2022 & 85 & 33 & 5 & 35 & 5 & 7 \\
+2023 & 195 & 40 & 31 & 66 & 12 & 46 \\
+2024 & 234 & 113 & 37 & 57 & 9 & 18 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Dose and response.} If the loss runs through BUFR-derived records, a station's risk should grow with the share of its SYNOP that arrives as such records. It does in 2023 and 2024 and does not in 2019 (Table~\ref{tab:dose}). A station that receives a quarter to 95\,\% of its SYNOP as BUFR-derived records is 3.5 to 14 times more likely to be affected than one that receives under 2\,\%. Stations that receive 95\,\% or more of their SYNOP as BUFR-derived records and are still tested are mostly clean (Romania, the Netherlands, Switzerland); stations whose record disappeared entirely left the tested pool.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Share of tested stations outside the US that are affected, by the share of their SYNOP records that are BUFR-derived. Source: \texttt{results/rain/step3/bufr\_dose\_response.csv}.}
+\label{tab:dose}
+\begin{tabular}{lrrr}
+\toprule
+BUFR-derived share & 2019 & 2023 & 2024 \\
+\midrule
+0--2\,\% & 46 of 2,236, 2.1\,\% & 88 of 2,302, 3.8\,\% & 49 of 2,113, 2.3\,\% \\
+2--25\,\% & 30 of 694, 4.3\,\% & 30 of 736, 4.1\,\% & 29 of 732, 4.0\,\% \\
+25--50\,\% & 2 of 228, 0.9\,\% & 26 of 197, 13.2\,\% & 63 of 499, 12.6\,\% \\
+50--75\,\% & 1 of 72, 1.4\,\% & 28 of 162, 17.3\,\% & 60 of 212, 28.3\,\% \\
+75--95\,\% & 3 of 206, 1.5\,\% & 15 of 74, 20.3\,\% & 23 of 73, 31.5\,\% \\
+95--100\,\% & 5 of 326, 1.5\,\% & 3 of 100, 3.0\,\% & 5 of 134, 3.7\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Survivorship is addressed by following stations that were clean in 2019. Table~\ref{tab:became} takes every station outside the US that was tested in 2019 with a loss share under 15\,\%, and that in the later year was either tested again or had lost its GSOD precipitation record (fewer than 100 valid days). It groups them by what happened to their alphanumeric SYNOP records: fewer than 200 in 2019; under half of the 2019 count in the later year (``halved or gone''); otherwise, BUFR-derived records at least doubled (and 200 or more); otherwise, no change. Among stations whose alphanumeric SYNOP was halved or gone, 65\,\% (2023) and 52\,\% (2024) became affected or lost their precipitation record, against 3.7\,\% and 3.9\,\% among stations with no change. Most of the first group lost the record entirely (64 of 124 in 2023), which removes them from Table~\ref{tab:dose}; counting only stations that became affected, the rates are 13.7\,\% against 1.4\,\% in 2023 and 19.5\,\% against 1.6\,\% in 2024.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Outcome in 2023 and 2024 of stations outside the US tested and clean (loss share under 15\,\%) in 2019, by the change in their SYNOP records. ``Lost'': no GSOD precipitation record that year. Source: \texttt{results/rain/step3/became\_affected.csv} (one row per station and year).}
+\label{tab:became}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{2023} & \multicolumn{4}{c}{2024} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Change from 2019 & $n$ & Affected & Lost & Either & $n$ & Affected & Lost & Either \\
+\midrule
+Alphanumeric halved or gone & 124 & 17 & 64 & 65\,\% & 169 & 33 & 55 & 52\,\% \\
+Alphanumeric kept, BUFR added & 261 & 18 & 9 & 10\,\% & 400 & 50 & 9 & 15\,\% \\
+No change & 2,209 & 32 & 49 & 3.7\,\% & 2,117 & 33 & 50 & 3.9\,\% \\
+No alphanumeric in 2019 & 265 & 8 & 48 & 21\,\% & 274 & 14 & 46 & 22\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Alternatives.} Three alternatives were tested. A change in how GSOD is computed for all stations would show in the US control, whose amounts come from METAR reports: the 300 control stations scanned for record classes lose between 3.7 and 10.3\,\% of their robust rain days in each of the 36 months of 2019, 2023 and 2024, with no step. This test does not cover a change limited to SYNOP records, and the 2022 change is of that kind. Onsets do not share one date: 284 stations in 37 countries have an onset (the first month from which they lose 60\,\% or more of their rain days over three months, after losing under 20\,\% over the six before, and keep losing), spread over 60 months, and 146 of them fall in country-months with three or more stations, such as Finland in September 2024 (34) and Norway in September 2020 (9). The 2022 cluster is the exception described above. Automation explains almost nothing: of 77 sample stations with an onset after 2016, one switched to automatic present-weather coding in its onset year (Akrotiri, Cyprus, 2023), and the Finnish block lasts three months and reverses, which a change of instruments would not do. Single-station gauge failures remain plausible for most US and some Canadian cases, whose records show no change of record class; they were not tested further.
+
+\paragraph{Public notices.} Table~\ref{tab:notices} lists the public notices of national migrations found in the WMO Operational Newsletters and the ECMWF pages on the migration, quoted from the pages. For Norway, Chile, Colombia, Argentina and Latvia no notice was found in the newsletters of 2021--2025 \citep{wmo2023news,wmo2024news,wmo2025news}, and the dates come from the records only. A notice in the 2021--2023 newsletter about Norwegian SYNOP BUFR concerns one new Antarctic station (Troll Airfield) and does not date the change seen in Norway's mainland stations in 2020. The Finnish notice of September 2023 concerns 71 manual precipitation stations and does not explain the block of September to November 2024.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Public notices on the end of alphanumeric SYNOP, checked at the source on 10 December 2026, and what the ISD records show.}
+\label{tab:notices}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Country & Notice & In the ISD records \\
+\midrule
+Sweden & ``From September 4th, Sweden will start to send SYNOP with BUFR template 307080 with WIGOS Station ID (WSI)'' (SMHI, published 29 August 2023; \citealt{wmo2023news}) & alphanumeric SYNOP ends in March--April 2023; at 12 tested stations BUFR-derived records fall from 5,053 in August 2023 to 1,156 in October and the loss rises from 5\,\% to 93\,\% \\
+Canada & ECCC disseminates ``hourly surface data operated by the NMHS as of 18UTC on 11th April 2022'' and ``another 187 stations'' from 28 June 2022 \citep{wmo2023news} & BUFR-derived records rise; alphanumeric reports continue; affected 20 of 163 in 2019, 30 of 162 in 2023 \\
+Finland & 71 manual precipitation stations in BUFR from 11 September 2023 (FMI, published 6 September 2023; \citealt{wmo2023news}) & block of September to November 2024, no notice found for it \\
+France & ``Starting 13 January 2025, Météo-France discontinues the parallel broadcasting of French SYNOP messages in FM12 TAC'' \citep{wmo2025news} & after the scanned years; 9 French stations have an onset in January 2024 \\
+China & ``cessation of alphanumeric SYNOP reports from China on 3 December 2019'', and ``ECMWF receives Chinese SYNOPs reformatted to TAC in Washington'' \citep{ecmwfavailability} & 3 of 287 tested stations affected in 2023 \\
+General & ``The UK, Eire and Netherlands SYNOPs were switched off in early November 2014''; ``In 2016 and 2017 SYNOP reports from Spain, Germany and various other European countries ceased'' \citep{ecmwfmigration} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What is measured and what is inferred.} Measured: the loss share per station-year against the station's own hourly reports; its confirmation by independent gauges at 36 of 47 checkable stations; the passage of G, D and F zeros into GHCN-Daily as valid zeros; the near absence of usable amounts in BUFR-derived records; the monthly coincidence of lost rain with the disappearance of alphanumeric SYNOP in several national blocks; the appearance in 2022 of BUFR amounts without a period; and, among the 16 station-months compared with Ogimet, amounts sent by the stations that ISD lacks (Ørland, Såtenäs) or that GSOD does not use (Helsinki-Vantaa, Comodoro Rivadavia). Inferred: that the remark \texttt{SYN004BUFR} marks records decoded from BUFR, which follows from their content and timing but is not documented in the format description \citep{isdformat}; and where inside NOAA's chain the amounts are lost. ``NOAA's side'' in this paper means everything between the GTS and the published ISD and GSOD files, including the routing that brings the reports to NOAA; ISD was read, NOAA's code was not, and NOAA was not asked. The 2022 change is dated from the records alone, and no notice of it was found. The documented problems list for ISD names a 6-hour amount recorded as zero ``when the 6-hourly amount wasn't reported but precipitation did occur,'' but for data ``prior to 2006'' \citep{isdproblems}; it does not cover the period studied here.
+
+\paragraph{What users can do.} The GSOD flags do not separate a real zero from a lost rain day, and the standard quality control of GHCN-Daily \citep{durre2010} is aimed at repeated values, outliers and values that neighbours do not corroborate, which leaves a station that loses half of its rain days with plausible-looking zeros. Users of GSOD or of GHCN-Daily values with source flag S or W for stations outside the US core should (i) drop or mask station-years flagged by the released mask; (ii) treat G zeros on days with reported rain as unknown; (iii) prefer a national source when one exists (in 2023 a national or other main source kept GHCN-Daily below the threshold at 18 of 30 affected stations); and (iv) for years after 2024 or stations not covered, compute the loss share from ISD with the released code. Gridded products that rank GSOD last and screen zeros against satellite estimates \citep{funk2015,wang2026mswep} would catch more of these losses with a station-year mask than with a day-level screen, because the losses come in station-years and national blocks.
+
+\paragraph{What NOAA could check.} Three checks follow from the records and need NOAA's code to settle: whether BUFR SYNOP reports from Sweden, Norway, Finland and other countries reach ISD complete, given that Ogimet holds amounts that ISD lacks; why most BUFR-derived amounts since 2022 have no accumulation period; and whether GSOD could use a 6-hour sum when a 24-hour zero is contradicted inside the same 24 hours, which would recover the Chilean days.
+
+\paragraph{Limits.} The reference depends on present-weather reports, so stations without them, dry stations and stations with sparse reports are not tested; about 1,800 stations a year report rain on 20 or more days and have no GSOD precipitation record at all, a different problem not counted here. A present-weather sensor that reports rain too often produces false alarms (Port Isabel, probably Syros and Karpathos); the control bounds their rate at 1.4--1.7\,\% for US stations with hourly gauges, and no comparable control exists for stations that report only 6- or 24-hour amounts. The prevalence counts only stations that still have a precipitation record, so national networks that leave GSOD (Sweden, Norway in 2023) lower it. Half of the 97 flagged sample stations had no usable gauge, and none in Argentina, Greece, China, Africa or South Asia, so the validation describes North America, Chile, Mexico and northern Europe, and 15 of the 36 confirmations are US stations. In Mexico the gauge test may not discriminate: all ten Mexican sample stations with a gauge miss 30\,\% or more of its wet days, flagged or not, possibly because convective rain 2--6\,km away and the 8 a.m. reading day inflate the figure; four of the 36 confirmations are Mexican. The sample of Section~\ref{sec:gauges} was drawn on a 2023 indicator. Nine confirmations rest on the national record of the same station, which shows that the national service has the rain and GSOD does not, but cannot show a broken gauge. Only 2019, 2023 and 2024 were scanned for all stations; 2020--2022 cover 18 countries with an approximate test. Only liquid precipitation codes are used, so snow is not tested. On 31 December the next day lies in another year's file, so a total credited to 1 January counts as lost (at most one day per station-year). Ogimet is one archive and 16 station-months, and it renders BUFR reports in alphanumeric layout, so it cannot show the form in which a report travelled. The cause classes are rules on the amount groups of the day and the next. Latvia, whose stations send 1-hour amounts only and have a GSOD precipitation record in 2023 alone, is not explained by BUFR.
+
+\section{The trust mask}
+\label{sec:mask}
+
+The file \texttt{results/rain/mask/station\_year\_mask.csv} has one row for each scanned station-year: 37,407 rows for 11,768 stations, covering every GSOD station with 300 or more daily records in 2019 (10,843 rows), 2023 (10,286) and 2024 (10,362), and the 18 countries scanned for 2020 (1,996), 2021 (1,980) and 2022 (1,940). Each row gives the GSOD identifier with its USAF and WBAN parts, the WMO number derived from the USAF number, the matched GHCN-Daily identifier, the year, whether the station-year was tested and why not, the number of robust rain days, the loss share in GSOD and in GHCN-Daily, the flag (\texttt{yes}, \texttt{no} or \texttt{untested}), a severity band, whether lost days are mostly zeros or missing values, the cause class of Table~\ref{tab:causes} and the share of SYNOP records that are BUFR-derived. It flags 167, 268 and 333 station-years as affected in 2019, 2023 and 2024, and 52, 55 and 85 in the 18 countries scanned for 2020--2022. \texttt{no} means that the test found no loss, not that the record is complete, and \texttt{untested} is not \texttt{no}.
+
+\section{Literature search}
+\label{sec:lit}
+
+Searches on 10 December 2026 combined GSOD, GHCN-Daily, precipitation, false zeros, quality, and the migration from TAC to BUFR in a general web search engine and in the alphaXiv index. They returned the sources cited here: the GSOD and GHCN-Daily documentation, \citet{menne2012} and \citet{durre2010} on GHCN-Daily, the station-blending notes of CHIRPS \citep{funk2015} and MSWEP V3 \citep{wang2026mswep}, NOAA's list of known ISD problems \citep{isdproblems}, and ECMWF's pages on the migration \citep{ecmwfmigration,ecmwfavailability}, which discuss coverage and metadata errors in BUFR for numerical weather prediction and warn of ``a risk of countries switching off TAC observations when the BUFR doesn't meet the coding regulations (or has other quality problems).'' None of them measures the loss of rain days in GSOD against a co-located reference or follows the migration into the daily climate archives.
+
+\section{Data and code availability}
+
+All code is in \texttt{src/rain/} and uses the Python standard library (matplotlib for figures). Results, including every number in this paper, are in \texttt{results/rain/step1}, \texttt{step2}, \texttt{step3} and \texttt{mask}, each with a README that gives the commands to reproduce them; the GSOD summary from which the first sample was drawn is \texttt{results/rain/step1/gsod\_2023\_station\_summary.csv}. The tables, figures and mask, except the Ogimet comparison and the automation check, are rebuilt in under a minute from the intermediate scan files (\texttt{summarize\_step2.py}, \texttt{summarize\_step3.py}, \texttt{build\_mask.py}); these files (about 130\,MB, under \texttt{data/processed/rain/}) are included in the deposit below; rebuilding them from scratch means downloading GSOD, GHCN-Daily and ISD again and scanning for 20 to 40 minutes per year on a laptop. Raw downloads are cached under \texttt{data/raw/rain/} and are not redistributed. All sources are public and need no key; the ECA\&D archive (1.5\,GB) is downloaded by hand, and Ogimet is read at one request every 40 seconds. Because NOAA revises its archives, a rerun on later copies may give slightly different counts. The code, results, mask, intermediate scan files and the sources of this paper are deposited on Zenodo, \url{https://doi.org/10.5281/zenodo.XXXXXXX}.
+
+\section*{Acknowledgments}
+We acknowledge the data providers in the ECA\&D project \citep{kleintank2002}; data and metadata are available at \url{https://www.ecad.eu}. Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
