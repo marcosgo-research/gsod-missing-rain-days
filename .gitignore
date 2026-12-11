@@ -24,3 +24,8 @@ orx_run.py
 # Raw NOAA / ECA&D downloads and parsed caches (rebuilt by the scanners)
 data/raw/
 data/processed/rain/step2/*.pkl
+
+# Secrets
+.env
+.env.*
+!.env.example
