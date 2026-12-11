@@ -25,7 +25,7 @@
 \author{Marcos Elías Gómez Osorio\\
 \small Investigador independiente, Barranquilla, Colombia\\
 \small Ingeniería de Sistemas\\
-\small \texttt{marcoseliasgom@gmail.com}}
+\small \texttt{marcoseliasgom@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0004-7032-290X}}
 \date{December 2026}
 
 \begin{document}
@@ -355,7 +355,7 @@ Searches on 10 December 2026 combined GSOD, GHCN-Daily, precipitation, false zer
 
 \section{Data and code availability}
 
-All code is in \texttt{src/rain/} and uses the Python standard library (matplotlib for figures). Results, including every number in this paper, are in \texttt{results/rain/step1}, \texttt{step2}, \texttt{step3} and \texttt{mask}, each with a README that gives the commands to reproduce them; the GSOD summary from which the first sample was drawn is \texttt{results/rain/step1/gsod\_2023\_station\_summary.csv}. The tables, figures and mask, except the Ogimet comparison and the automation check, are rebuilt in under a minute from the intermediate scan files (\texttt{summarize\_step2.py}, \texttt{summarize\_step3.py}, \texttt{build\_mask.py}); these files (about 130\,MB, under \texttt{data/processed/rain/}) are included in the deposit below; rebuilding them from scratch means downloading GSOD, GHCN-Daily and ISD again and scanning for 20 to 40 minutes per year on a laptop. Raw downloads are cached under \texttt{data/raw/rain/} and are not redistributed. All sources are public and need no key; the ECA\&D archive (1.5\,GB) is downloaded by hand, and Ogimet is read at one request every 40 seconds. Because NOAA revises its archives, a rerun on later copies may give slightly different counts. The code, results, mask, intermediate scan files and the sources of this paper are deposited on Zenodo, \url{https://doi.org/10.5281/zenodo.XXXXXXX}.
+All code is in \texttt{src/rain/} and uses the Python standard library (matplotlib for figures). Results, including every number in this paper, are in \texttt{results/rain/step1}, \texttt{step2}, \texttt{step3} and \texttt{mask}, each with a README that gives the commands to reproduce them; the GSOD summary from which the first sample was drawn is \texttt{results/rain/step1/gsod\_2023\_station\_summary.csv}. The tables, figures and mask, except the Ogimet comparison and the automation check, are rebuilt in under a minute from the intermediate scan files (\texttt{summarize\_step2.py}, \texttt{summarize\_step3.py}, \texttt{build\_mask.py}); these files (about 130\,MB, under \texttt{data/processed/rain/}) are included in the deposit below; rebuilding them from scratch means downloading GSOD, GHCN-Daily and ISD again and scanning for 20 to 40 minutes per year on a laptop. Raw downloads are cached under \texttt{data/raw/rain/} and are not redistributed. All sources are public and need no key; the ECA\&D archive (1.5\,GB) is downloaded by hand, and Ogimet is read at one request every 40 seconds. Because NOAA revises its archives, a rerun on later copies may give slightly different counts. The code, results, mask, intermediate scan files and the sources of this paper are deposited on Zenodo, \url{https://doi.org/10.5281/zenodo.25078665}, and kept on GitHub, \url{https://github.com/marcosgo-research/gsod-missing-rain-days}.
 
 \section*{Acknowledgments}
 We acknowledge the data providers in the ECA\&D project \citep{kleintank2002}; data and metadata are available at \url{https://www.ecad.eu}. Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
